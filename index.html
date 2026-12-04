@@ -3638,8 +3638,11 @@ var GB={'경기 전체':[126.35,36.9,127.9,38.25],'북부':[126.6,37.75,127.5,38
 var now=new Date(),REAL=now.getMonth()+1,curM=REAL,sel=-1,reg='경기 전체',view='map';
 
 /* 저장소 */
-var KEY='chalna-app-v2',ST={saved:[2,3],visited:[0],demo:true};
+var KEYB='chalna-app-v2',KEY=KEYB,ST={saved:[2,3],visited:[0],demo:true};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.saved&&o.visited)ST=o}}catch(e){}
+function normST(o){o.saved=o.saved||[];o.visited=o.visited||[];o.md=o.md||[];o.rv=o.rv||{};o.lk=o.lk||{};o.rp=o.rp||{};o.nick=o.nick||'';o.av=o.av||'';return o}
+function loadST(key,def){try{var r=localStorage.getItem(key);if(r){var o=JSON.parse(r);if(o&&o.saved&&o.visited)return normST(o)}}catch(e){}return def}
+function useAccount(uid){var wantKey=uid?KEYB+'-u-'+uid:KEYB;if(wantKey==KEY)return false;clearTimeout(FB.pt);KEY=wantKey;ST=uid?loadST(KEY,normST({saved:[],visited:[],demo:false})):loadST(KEY,{saved:[2,3],visited:[0],demo:true});normST(ST);return true}
 function persist(){if(typeof PM!='undefined'&&PM)return;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(typeof pushUser=='function')pushUser()}
 function has(a,i){return a.indexOf(i)>=0}
 function toggle(a,i){var k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i)}
@@ -4014,17 +4017,17 @@ function fbInit(){if(!FB_CONFIG||FB.ok)return;var B='https://www.gstatic.com/fir
 loadJs(B+'firebase-app-compat.js',function(){loadJs(B+'firebase-auth-compat.js',function(){loadJs(B+'firebase-firestore-compat.js',function(){
 try{firebase.initializeApp(FB_CONFIG);FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ok=true}catch(e){toast('서버 설정을 확인해 주세요');return}
 FB.db.collection('reviews').orderBy('ts','desc').limit(300).onSnapshot(function(sn){FB.cr=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.cloud=true;x.n=x.nick||'찰나러';x.name=x.place;x.lkBy=x.lkBy||[];x.rp=x.rp||[];x.rpt=x.rpt||[];x.mine=!!(FB.user&&x.uid==FB.user.uid);return x}).filter(function(x){return x.mine||x.rpt.length<3});fbRefresh()},function(){});
-FB.auth.onAuthStateChanged(function(u){FB.user=u;FB.cr.forEach(function(x){x.mine=!!(u&&x.uid==u.uid)});if(u){if(!ST.nick&&u.displayName)ST.nick=u.displayName.slice(0,10);pullUser()}fbRefresh()})})})})}
+FB.auth.onAuthStateChanged(function(u){FB.user=u;var sw=useAccount(u?u.uid:null);FB.cr.forEach(function(x){x.mine=!!(u&&x.uid==u.uid)});if(u){if(!ST.nick&&u.displayName)ST.nick=u.displayName.slice(0,10);pullUser()}else if(sw){try{setMonth(curM,true)}catch(e){}}fbRefresh()})})})})}
 function fbRefresh(){try{if(view=='stamp')renderStamps();if(view=='me')renderMe();if(view=='talk')renderTalk();if(dtOpen>=0&&$('rvBox'))refreshReviews(dtOpen)}catch(e){}}
 function fbLogin(){if(typeof askGate=='function'&&!askGate('lgn',fbLogin))return;if(!FB_CONFIG){toast('아직 서버가 연결되지 않았어요 (Firebase 설정 필요)');return}if(!FB.ok){toast('서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요');return}
 FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){toast('로그인했어요 · 기록을 동기화해요')}).catch(function(e){if(e&&e.code=='auth/popup-blocked'){FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(!e||e.code!='auth/popup-closed-by-user')toast('로그인에 실패했어요')})}
 function fbLogout(){if(FB.auth)FB.auth.signOut().then(function(){toast('로그아웃했어요')})}
 function nm2i(a){var o=[];(a||[]).forEach(function(n){P.forEach(function(p){if(p.n==n&&o.indexOf(p.i)<0)o.push(p.i)})});return o}
-function pullUser(){FB.db.collection('users').doc(FB.user.uid).get().then(function(d){var r=d.exists?d.data():{};
+function pullUser(){var uid0=FB.user.uid;FB.db.collection('users').doc(uid0).get().then(function(d){if(!FB.user||FB.user.uid!=uid0)return;var r=d.exists?d.data():{};
 function un(a,b){b.forEach(function(x){if(a.indexOf(x)<0)a.push(x)})}
 un(ST.saved,nm2i(r.saved));un(ST.visited,nm2i(r.visited));(r.md||[]).forEach(function(n){if(ST.md.indexOf(n)<0)ST.md.push(n)});if(r.nick&&!ST.nick)ST.nick=r.nick;if(r.av&&!ST.av)ST.av=r.av;ST.demo=false;
 try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}pushUser();fbRefresh();setMonth(curM,true)}).catch(function(){toast('동기화에 실패했어요')})}
-function pushUser(){if(!FB.user||!FB.ok)return;clearTimeout(FB.pt);FB.pt=setTimeout(function(){FB.db.collection('users').doc(FB.user.uid).set({saved:ST.saved.map(function(i){return P[i].n}),visited:ST.visited.map(function(i){return P[i].n}),md:ST.md,nick:ST.nick||'',av:ST.av||'',ts:Date.now()}).catch(function(){})},700)}
+function pushUser(){if(!FB.user||!FB.ok)return;clearTimeout(FB.pt);FB.pt=setTimeout(function(){if(!FB.user)return;FB.db.collection('users').doc(FB.user.uid).set({saved:ST.saved.map(function(i){return P[i].n}),visited:ST.visited.map(function(i){return P[i].n}),md:ST.md,nick:ST.nick||'',av:ST.av||'',ts:Date.now()}).catch(function(){})},700)}
 function authBar(){if(FB.user){var u=FB.user;return '<div class="fbb on"><span class="av">'+esc((ST.nick||u.displayName||'찰').charAt(0))+'</span><div><b>'+esc(ST.nick||u.displayName||'찰나러')+'</b><small>☁️ 기록·후기가 동기화돼요</small></div><button type="button" id="fbOut">로그아웃</button></div>'}
 return '<div class="fbb"><span class="cl">☁️</span><div><b>로그인하고 동기화</b><small>기록과 후기를 어디서든 이어서 보고, 다른 사람과 후기를 나눠요</small></div><button type="button" id="fbIn">Google 로그인</button></div>'}
 
