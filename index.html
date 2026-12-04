@@ -4020,7 +4020,7 @@ FB.db.collection('reviews').orderBy('ts','desc').limit(300).onSnapshot(function(
 FB.auth.onAuthStateChanged(function(u){FB.user=u;var sw=useAccount(u?u.uid:null);FB.cr.forEach(function(x){x.mine=!!(u&&x.uid==u.uid)});if(u){if(!ST.nick&&u.displayName)ST.nick=u.displayName.slice(0,10);pullUser()}else if(sw){try{setMonth(curM,true)}catch(e){}}fbRefresh()})})})})}
 function fbRefresh(){try{if(view=='stamp')renderStamps();if(view=='me')renderMe();if(view=='talk')renderTalk();if(dtOpen>=0&&$('rvBox'))refreshReviews(dtOpen)}catch(e){}}
 function fbLogin(){if(typeof askGate=='function'&&!askGate('lgn',fbLogin))return;if(!FB_CONFIG){toast('아직 서버가 연결되지 않았어요 (Firebase 설정 필요)');return}if(!FB.ok){toast('서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요');return}
-FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){toast('로그인했어요 · 기록을 동기화해요')}).catch(function(e){if(e&&e.code=='auth/popup-blocked'){FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(!e||e.code!='auth/popup-closed-by-user')toast('로그인에 실패했어요')})}
+var gp=new firebase.auth.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});FB.auth.signInWithPopup(gp).then(function(){toast('로그인했어요 · 기록을 동기화해요')}).catch(function(e){if(e&&e.code=='auth/popup-blocked'){var gp2=new firebase.auth.GoogleAuthProvider();gp2.setCustomParameters({prompt:'select_account'});FB.auth.signInWithRedirect(gp2)}else if(!e||e.code!='auth/popup-closed-by-user')toast('로그인에 실패했어요')})}
 function fbLogout(){if(FB.auth)FB.auth.signOut().then(function(){toast('로그아웃했어요')})}
 function nm2i(a){var o=[];(a||[]).forEach(function(n){P.forEach(function(p){if(p.n==n&&o.indexOf(p.i)<0)o.push(p.i)})});return o}
 function pullUser(){var uid0=FB.user.uid;FB.db.collection('users').doc(uid0).get().then(function(d){if(!FB.user||FB.user.uid!=uid0)return;var r=d.exists?d.data():{};
@@ -4028,7 +4028,7 @@ function un(a,b){b.forEach(function(x){if(a.indexOf(x)<0)a.push(x)})}
 un(ST.saved,nm2i(r.saved));un(ST.visited,nm2i(r.visited));(r.md||[]).forEach(function(n){if(ST.md.indexOf(n)<0)ST.md.push(n)});if(r.nick&&!ST.nick)ST.nick=r.nick;if(r.av&&!ST.av)ST.av=r.av;ST.demo=false;
 try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}pushUser();fbRefresh();setMonth(curM,true)}).catch(function(){toast('동기화에 실패했어요')})}
 function pushUser(){if(!FB.user||!FB.ok)return;clearTimeout(FB.pt);FB.pt=setTimeout(function(){if(!FB.user)return;FB.db.collection('users').doc(FB.user.uid).set({saved:ST.saved.map(function(i){return P[i].n}),visited:ST.visited.map(function(i){return P[i].n}),md:ST.md,nick:ST.nick||'',av:ST.av||'',ts:Date.now()}).catch(function(){})},700)}
-function authBar(){if(FB.user){var u=FB.user;return '<div class="fbb on"><span class="av">'+esc((ST.nick||u.displayName||'찰').charAt(0))+'</span><div><b>'+esc(ST.nick||u.displayName||'찰나러')+'</b><small>☁️ 기록·후기가 동기화돼요</small></div><button type="button" id="fbOut">로그아웃</button></div>'}
+function authBar(){if(FB.user){var u=FB.user;return '<div class="fbb on"><span class="av">'+esc((ST.nick||u.displayName||'찰').charAt(0))+'</span><div><b>'+esc(ST.nick||u.displayName||'찰나러')+'</b><small>☁️ '+esc(u.email||'')+' · 계정별로 따로 저장돼요</small></div><button type="button" id="fbOut">로그아웃</button></div>'}
 return '<div class="fbb"><span class="cl">☁️</span><div><b>로그인하고 동기화</b><small>기록과 후기를 어디서든 이어서 보고, 다른 사람과 후기를 나눠요</small></div><button type="button" id="fbIn">Google 로그인</button></div>'}
 
 /* 레벨 · 뱃지 · 오늘의 미션 */
@@ -4191,7 +4191,7 @@ var AVS=[['🌱',0],['🌼',0],['🌸',1],['📷',1],['🦊',2],['🐻',2],['�
 var LVB=['지도·저장·후기·미션 기본 기능','프로필 이모지 2종 해금 · 후기 옆에 등급 아이콘 표시','프로필 이모지 3종 해금 · 파란 프로필 테두리','프로필 이모지 3종 해금 · 골드 프로필 테두리','👑 이모지 해금 · 무지개 프로필 테두리'];
 function myAv(){var k=level(),a=ST.av;if(a){for(var i=0;i<AVS.length;i++)if(AVS[i][0]==a&&AVS[i][1]<=k)return a}return LV[k][1]}
 function renderMe(){var el=$('meScr');if(!el)return;var k=level(),l=LV[k],nx=LV[k+1],p=pts(),pct=nx?Math.round((p-l[0])/(nx[0]-l[0])*100):100,u=FB.user,nick=ST.nick||(u&&u.displayName)||'';
-var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · 기록 동기화 중':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
+var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v56)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
 h+='<form class="nkf" id="nickF"><label for="nkIn">닉네임</label><div><input id="nkIn" maxlength="10" value="'+esc(nick)+'" placeholder="예: 찰나러" autocomplete="off"><button type="submit">저장</button></div></form>';
 h+='<div class="grp">프로필 이모지<small>등급이 오르면 더 열려요!</small></div><div class="avp">'+AVS.map(function(a){var lk=a[1]>k,on=myAv()==a[0];return '<button type="button" class="avb'+(on?' on':'')+(lk?' lk':'')+'" data-e="'+a[0]+'" data-l="'+a[1]+'" aria-pressed="'+on+'" aria-label="'+a[0]+(lk?' (Lv.'+(a[1]+1)+'에 해금)':'')+'">'+a[0]+(lk?'<i>🔒</i>':'')+'</button>'}).join('')+'</div>';
 h+=authBar();
