@@ -1,8 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <title>찰나 앱</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFF7F5" id="thc">
-<meta name="theme-color" content="#FDF2E6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -480,6 +482,7 @@ html[data-ui="ios"] .tabs{background:color-mix(in srgb,var(--paper) 66%,transpar
 .tbt{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px}.tbt:empty{display:none}
 .tbt button{height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600}.tbt .tp{background:var(--acc);color:#fff}.tbt .ts{color:var(--muted)}
 .tstep{position:absolute;top:-10px;left:14px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.rptb{color:var(--muted)!important;font-size:12px!important}.cmd{font-size:11px;color:var(--muted);text-decoration:underline;padding:2px 4px}
 .obre{margin:10px 0 4px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--ink)}
 .uiseg{margin:16px 0 8px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .uiseg b{display:block;font-size:13px;margin-bottom:8px}
@@ -489,6 +492,8 @@ html[data-ui="ios"] .tabs{background:color-mix(in srgb,var(--paper) 66%,transpar
 .uiseg small{display:block;margin-top:7px;font-size:11.5px;color:var(--muted)}
 </style>
 
+</head>
+<body>
 <div class="shell">
  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sc" viewBox="0 0 100 100"><ellipse cx="50" cy="27" rx="14" ry="24" fill="#FF6FA5" style="opacity:var(--o0)"/><ellipse cx="73" cy="50" rx="24" ry="14" fill="#12CDA0" style="opacity:var(--o1)"/><ellipse cx="50" cy="73" rx="14" ry="24" fill="#FF9330" style="opacity:var(--o2)"/><ellipse cx="27" cy="50" rx="24" ry="14" fill="#6B7CFF" style="opacity:var(--o3)"/><circle cx="50" cy="50" r="7.5" fill="var(--sy)"/></symbol></defs></svg>
  <aside class="side">
@@ -3623,7 +3628,7 @@ var $=function(i){return document.getElementById(i)};
 var SN=['봄','여름','가을','겨울'],MS=[[3,4,5],[6,7,8],[9,10,11],[12,1,2]];
 var OV={"화담숲":[10,11],"양평 세미원":[7,8],"가평 아침고요수목원":[12,1],"파주 마장호수 출렁다리":[10,11],"포천 산정호수":[10],"가평 남이섬 눈길":[12,1,2],"양주 나리공원":[9,10],"시흥 갯골생태공원":[10,11],"여주 강천섬 은행나무길":[11],"이천 백사 산수유마을":[3,4],"구리 한강시민공원":[5,10],"포천 한탄강 하늘다리":[10,11],"용인 에버랜드 튤립정원":[4,5],"파주 임진각 바람의언덕":[10],"포천 허브아일랜드 빛축제":[12,1],"안성 팜랜드 호밀밭":[5,6],"포천 아트밸리":[8,9]};
 var G=[{"p":"느티나무 아래 강가","d":"나룻배와 물안개가 있는 강 쪽","e":"눈높이","z":"1x","h":62,"f":[35,50],"k":"해 뜨기 전후에 물안개가 가장 짙어요. 나무를 한쪽 3분의 1에 두세요."},{"p":"방화수류정 앞 연못가","d":"정자와 연못 반영","e":"눈높이","z":"1x","h":50,"f":[50,40],"k":"바람이 없는 이른 아침이나 해 질 무렵에 반영이 선명해요."},{"p":"연못 징검다리 근처, 수면 가까이","d":"연꽃과 정자를 함께","e":"무릎 높이","z":"2x","h":55,"f":[45,50],"k":"꽃이 활짝 열린 이른 아침이 좋아요. 수면에 가깝게 낮추면 연꽃이 커 보여요."},{"p":"조명 터널 앞","d":"터널 소실점을 가운데로","e":"눈높이","z":"1x","h":null,"f":[50,50],"k":"저녁 조명 시간대는 야간 모드가 켜져요. 난간에 기대고 흔들림을 줄이세요."},{"p":"계곡 옆 나무 데크길","d":"데크 곡선을 따라 단풍 산자락 방향으로","e":"눈높이","z":"1x","h":58,"f":[40,60],"k":"화담숲은 입장 예약이 필요해요. 오전 햇빛이 단풍에 비칠 때 색이 선명하고, 모노레일이 지나갈 때 연속으로 찍으면 한 장이 걸려요. 데크 위에서는 뒤따르는 사람에게 길을 열어 주세요."},{"p":"호수 데크길, 출렁다리 입구 앞","d":"다리를 따라 호수 건너편 산을 향해","e":"눈높이","z":"1x","h":55,"f":[50,58],"k":"출렁다리는 흔들려서 사진이 흐려지기 쉬워요. 발을 멈추고 난간에 팔꿈치를 대면 선명해요."},{"p":"호수 수변 데크, 억새밭 가장자리","d":"호수 건너 산 능선, 억새를 앞쪽에","e":"무릎 높이(억새를 앞에)","z":"1x","h":45,"f":[30,70],"k":"아침 햇빛이 억새 뒤에서 비칠 때(역광) 은빛이 번져요. 억새는 한쪽 3분의 1을 채우세요."},{"p":"눈길 한가운데, 발자국 없는 쪽","d":"길 끝 소실점","e":"눈높이","z":"1x","h":48,"f":[50,55],"k":"눈 사진은 노출을 한 칸 올리면 하얗게 죽지 않고 밝게 나와요. 이른 시간 발자국 없는 눈길이 가장 예뻐요."},{"p":"핑크뮬리 밭 가장자리 길","d":"해를 비스듬히 두고(사선 역광)","e":"무릎 높이","z":"1x","h":40,"f":[55,60],"k":"핑크뮬리는 사선 역광일 때 솜털이 빛나요. 한낮 직광은 색이 날아가니 늦은 오후를 노려요."},{"p":"갯골 산책로 흔들다리 옆","d":"붉은 군락과 노을 방향","e":"눈높이","z":"1x","h":55,"f":[50,62],"k":"칠면초는 10월 말~11월 초가 가장 붉어요. 물이 찼을 때 가면 반영도 담겨요."},{"p":"바닷길 중간 갓길","d":"수평선에 걸린 해, 길을 소실선으로","e":"눈높이","z":"0.5x","h":50,"f":[50,58],"k":"물때를 꼭 확인하세요. 길이 열릴 때만 들어갈 수 있고, 닫히기 전에 나와야 해요."},{"p":"은행나무길 중앙, 나무가 가장 모인 구간","d":"길 끝","e":"눈높이","z":"1x","h":45,"f":[50,50],"k":"바닥에 쌓인 노란 잎이 반사광을 만들어 얼굴이 환해져요. 사람이 적은 이른 오전을 추천해요."},{"p":"돌담길 모퉁이, 꽃가지 아래","d":"꽃가지 사이로 돌담길 방향","e":"눈높이","z":"2x","h":52,"f":[40,45],"k":"산수유는 작은 꽃이 모여 있어 맑은 하늘이 배경일 때 선명해요. 가지 아래서 올려다보면 풍성해요."},{"p":"꽃밭 가장자리, 낮게","d":"꽃 너머 한강","e":"무릎 높이","z":"1x","h":45,"f":[40,65],"k":"꽃을 앞쪽에 크게 넣고 한강을 흐리게 두면 입체감이 살아요."},{"p":"하늘다리 중간 난간 쪽","d":"협곡 아래쪽 대각선","e":"눈높이","z":"0.5x","h":40,"f":[50,50],"k":"협곡 깊이를 담으려면 광각(0.5x)이 좋아요. 다리가 흔들릴 땐 숨을 멈추고 촬영하세요."},{"p":"튤립 군락 앞 데크 가장자리","d":"색이 겹치는 가로 띠 방향","e":"무릎 높이","z":"1x","h":50,"f":[50,60],"k":"입장 후 오전이 가장 사람이 적어요. 색이 겹치는 곳을 골라 낮게 찍으세요."},{"p":"바람개비 언덕 가운데 길","d":"바람개비 뒤로 노을","e":"눈높이","z":"1x","h":45,"f":[50,55],"k":"바람개비가 돌아가는 순간을 연속 촬영하면 한 장이 걸려요. 노을 때 색이 더 풍성해요."},{"p":"빛 터널 입구 안쪽","d":"터널 끝을 향해 정면","e":"눈높이","z":"1x","h":55,"f":[50,55],"k":"야경은 난간에 팔을 고정하고 야간 모드로 찍으세요. 인물은 잠깐 움직이지 않게 멈추면 선명해요."},{"p":"호밀밭 가장자리 길","d":"바람 부는 방향으로","e":"무릎 높이","z":"1x","h":50,"f":[50,62],"k":"바람 부는 날 물결 모양이 더 예쁘게 나와요. 사람은 허리 아래가 풀에 가리게 서면 좋아요."},{"p":"조명 터널 입구","d":"터널 끝","e":"눈높이","z":"1x","h":55,"f":[50,50],"k":"인공 조명이 많아요. 화면이 노랗게 쏠리면 노출을 한 칸 낮춰 보세요."},{"p":"천주호 호숫가 데크","d":"호수 건너 절벽과 모노레일","e":"눈높이","z":"0.5x","h":55,"f":[50,60],"k":"물 색은 맑은 날 정오 무렵 에메랄드로 가장 선명해요. 광각으로 절벽 높이까지 담아 보세요."}];
-var LL=[[127.308,37.542],[127.01,37.282],[127.318,37.548],[127.35,37.74],[127.2937,37.2096],[126.9032,37.7889],[127.3175,38.0644],[127.5254,37.7914],[126.9985,37.8044],[126.7899,37.3836],[126.6275,37.1632],[127.7316,37.2967],[127.405,37.246],[127.148,37.586],[127.22,38.014],[127.202,37.294],[126.7425,37.8896],[127.193,37.921],[127.186,37.012],[126.866,37.433],[127.206,37.953]];
+var LL=[[127.308,37.542],[127.01,37.282],[127.318,37.548],[127.35,37.74],[127.2894,37.3412],[126.9032,37.7889],[127.3175,38.0644],[127.5254,37.7914],[126.9985,37.8044],[126.7899,37.3836],[126.6275,37.1632],[127.7316,37.2967],[127.405,37.246],[127.148,37.586],[127.22,38.014],[127.202,37.294],[126.7425,37.8896],[127.193,37.921],[127.186,37.012],[126.866,37.433],[127.206,37.953]];
 P.forEach(function(p,i){p.i=i;p.ll=LL[i];var m=OV[p.n];p.hot=!!m;if(!m){m=[];p.s.forEach(function(k){m=m.concat(MS[k])})}p.mo=m;p.chk=(p.t||'').indexOf('확인')>=0});
 function seasonOf(m){return m>=3&&m<=5?0:m>=6&&m<=8?1:m>=9&&m<=11?2:3}
 function tier(p,m){if(p.hot&&p.mo.indexOf(m)>=0)return 2;if(p.s.indexOf(seasonOf(m))>=0)return 1;return 0}
@@ -3777,22 +3782,24 @@ $('fx').innerHTML=h;$('fx2').innerHTML=h}
 /* 목록 */
 function rowHTML(p){var t=tier(p,curM);return '<button class="row" data-i="'+p.i+'"><img src="'+thumb(p.i)+'" alt="" loading="lazy" decoding="async"><span class="tx"><small>'+p.r+' '+p.d+(ME?' · <span class="dist">'+fmtKm(kmBetween(ME,p.ll))+'</span>':'')+'</small><b>'+p.n+'</b><p>'+(p.pt||'')+'</p></span><span class="pill '+(t==2?'':t==1?'mid':'soft')+'">'+tlabel(p,t)+'</span></button>'}
 /* 필터 */
-var FL={hot:false,vis:false,th:[],tm:'',mv:'',dist:0,rg:''};
+var FL={hot:false,vis:false,ms:false,sv:false,th:[],tm:'',mv:'',dist:0,rg:''};
 var THEMES=[['꽃길','꽃|벚|유채|수국|핑크뮬리|튤립|철쭉|연꽃|코스모스|정원'],['단풍·억새','단풍|은행|낙엽|억새|메타세쿼이아'],['설경','설경|눈|상고대|눈꽃'],['바다·일출','바다|해변|일출|해안|섬|등대|호수|해맞이|항'],['골목·야경','야경|골목|조명|마을|시장|카페|한옥|벽화|거리|철길|계단'],['숲·산','숲|산|수목원|계곡|오름|능선|둘레길|휴양림']];
 var TIMES=[['일출','일출|새벽|아침'],['오전','오전|아침|낮'],['오후','오후|낮'],['일몰·밤','일몰|저녁|해 질|밤|야경|황금']],MOVES=[['대중교통','지하철|호선|역|버스|기차|전철|도보'],['차량','차량|자가용|주차']],DISTS=[[10,'10km'],[30,'30km'],[100,'100km'],[300,'300km']];
 function fText(p){return p.n+' '+p.st+' '+p.pt+' '+p.ps}
 function fMatch(p){if(FL.hot&&tier(p,curM)<2)return false;
 if(FL.vis&&has(ST.visited,p.i))return false;
+if(FL.ms&&has(ST.md,p.n))return false;
+if(FL.sv&&!has(ST.saved,p.i))return false;
 if(FL.rg&&p.a!=FL.rg)return false;
 if(FL.th.length){var tx=fText(p),ok=FL.th.some(function(t){var d=THEMES.filter(function(x){return x[0]==t})[0];return d&&(new RegExp(d[1])).test(tx)||(t=='설경'&&has(p.s,3))});if(!ok)return false}
 if(FL.tm){var d=TIMES.filter(function(x){return x[0]==FL.tm})[0];if(!(p.t&&(new RegExp(d[1])).test(p.t)))return false}
 if(FL.mv){var d2=MOVES.filter(function(x){return x[0]==FL.mv})[0];if(!(p.m&&(new RegExp(d2[1])).test(p.m)))return false}
 if(FL.dist){if(!ME)return true;if(kmBetween(ME,p.ll)>FL.dist)return false}
 return true}
-function fCount(){return (FL.hot?1:0)+(FL.vis?1:0)+(FL.rg?1:0)+FL.th.length+(FL.tm?1:0)+(FL.mv?1:0)+(FL.dist?1:0)}
+function fCount(){return (FL.hot?1:0)+(FL.vis?1:0)+(FL.ms?1:0)+(FL.sv?1:0)+(FL.rg?1:0)+FL.th.length+(FL.tm?1:0)+(FL.mv?1:0)+(FL.dist?1:0)}
 function fChips(arr,sel,multi,attr){return arr.map(function(x){var k=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?(x[1]&&attr=='dist'?x[1]:x[0]):x,on=multi?sel.indexOf(k)>=0:sel==k;return '<button type="button" data-f="'+attr+'" data-v="'+k+'" aria-pressed="'+on+'">'+l+'</button>'}).join('')}
 function fRender(){var n=P.filter(fMatch).length;
-$('fBody').innerHTML='<h5>시기</h5><div class="fc"><button type="button" data-f="hot" data-v="1" aria-pressed="'+FL.hot+'">지금 절정만</button><button type="button" data-f="vis" data-v="1" aria-pressed="'+FL.vis+'">안 가본 곳만</button></div>'+
+$('fBody').innerHTML='<h5>상태</h5><div class="fc"><button type="button" data-f="hot" data-v="1" aria-pressed="'+FL.hot+'">지금 절정만</button><button type="button" data-f="vis" data-v="1" aria-pressed="'+FL.vis+'">안 가본 곳만</button><button type="button" data-f="ms" data-v="1" aria-pressed="'+FL.ms+'">미션 안 한 곳만</button><button type="button" data-f="sv" data-v="1" aria-pressed="'+FL.sv+'">저장한 곳만</button></div>'+
 '<h5>테마</h5><div class="fc">'+fChips(THEMES,FL.th,true,'th')+'</div>'+
 '<h5>시간대</h5><div class="fc">'+fChips(TIMES,FL.tm,false,'tm')+'</div>'+
 '<h5>이동 수단</h5><div class="fc">'+fChips(MOVES,FL.mv,false,'mv')+'</div>'+
@@ -3802,9 +3809,9 @@ $('fApply').textContent=n+'곳 보기';var c=fCount();$('fCnt').textContent=c;$(
 $('fBtn').addEventListener('click',function(){fRender();$('fpanel').classList.add('on')});
 $('fClose').addEventListener('click',function(){$('fpanel').classList.remove('on')});
 $('fApply').addEventListener('click',function(){$('fpanel').classList.remove('on');renderList()});
-$('fReset').addEventListener('click',function(){FL={hot:false,vis:false,th:[],tm:'',mv:'',dist:0,rg:''};fRender();renderList()});
+$('fReset').addEventListener('click',function(){FL={hot:false,vis:false,ms:false,sv:false,th:[],tm:'',mv:'',dist:0,rg:''};fRender();renderList()});
 $('fBody').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.dataset.f,v=b.dataset.v;
-if(f=='hot'||f=='vis')FL[f]=!FL[f];else if(f=='th'){var i=FL.th.indexOf(v);if(i<0)FL.th.push(v);else FL.th.splice(i,1)}
+if(f=='hot'||f=='vis'||f=='ms'||f=='sv')FL[f]=!FL[f];else if(f=='th'){var i=FL.th.indexOf(v);if(i<0)FL.th.push(v);else FL.th.splice(i,1)}
 else if(f=='dist'){v=+v;FL.dist=FL.dist==v?0:v;if(FL.dist&&!ME){fRender();$('fApply').textContent='위치 찾는 중…';getMe(function(){fRender();renderList()},function(m){FL.dist=0;fRender();$('fApply').textContent=m});return}}
 else FL[f]=FL[f]==v?'':v;fRender();renderList()});
 function renderList(){var q=($('q').value||'').trim(),L=P.filter(function(p){return (!q||(p.n+p.r+p.d).indexOf(q)>=0)&&fMatch(p)});
@@ -3952,8 +3959,8 @@ if(showPlace)P.forEach(function(p){if(p.n==r.name)pi=p.i});
 return '<div class="rv" data-id="'+esc(r.id)+'"><div class="rvh"><span class="av">'+esc(r.n.charAt(0))+'</span><b>'+esc(r.n)+'</b>'+(r.lv!=null&&LV[r.lv]?'<em class="lvi" title="'+LV[r.lv][2]+'">'+LV[r.lv][1]+'</em>':'')+(r.seed?'<em class="ex">예시</em>':'')+(r.cloud?'<em class="cl2">☁️</em>':'')+(r.mine?'<em class="mn">내 후기</em>':'')+'<span class="stars">'+stars(r.st)+'</span><small>'+ago(r.ts)+'</small></div>'+
 (showPlace&&pi>=0?'<button type="button" class="pl" data-open="'+pi+'">'+esc(r.name)+'</button>':'')+
 '<p>'+esc(r.tx)+'</p>'+(r.tg&&r.tg.length?'<div class="tg">'+r.tg.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
-'<div class="ra"><button type="button" data-act="like" data-id="'+esc(r.id)+'" aria-pressed="'+liked+'">'+(liked?'💗':'🤍')+' 공감 '+lkn+'</button><button type="button" data-act="cm" data-id="'+esc(r.id)+'">💬 댓글 '+rps.length+'</button>'+(r.mine?'<button type="button" data-act="del" data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">삭제</button>':'')+'</div>'+
-'<div class="cmb" id="cm_'+esc(r.id)+'" hidden>'+rps.map(function(c){return '<div class="cmi"><b>'+esc(c.n)+'</b> '+esc(c.tx)+' <small>'+ago(c.ts)+'</small></div>'}).join('')+'<form class="cmf" data-id="'+esc(r.id)+'"><input maxlength="80" placeholder="따뜻한 댓글을 남겨 보세요" aria-label="댓글"><button type="submit">등록</button></form></div></div>'}
+'<div class="ra"><button type="button" data-act="like" data-id="'+esc(r.id)+'" aria-pressed="'+liked+'">'+(liked?'💗':'🤍')+' 공감 '+lkn+'</button><button type="button" data-act="cm" data-id="'+esc(r.id)+'">💬 댓글 '+rps.length+'</button>'+(r.mine?'<button type="button" data-act="del" data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">삭제</button>':'')+(r.cloud&&!r.mine?'<button type="button" class="rptb" data-act="rpt" data-id="'+esc(r.id)+'">🚩 신고</button>':'')+'</div>'+
+'<div class="cmb" id="cm_'+esc(r.id)+'" hidden>'+rps.map(function(c){return '<div class="cmi"><b>'+esc(c.n)+'</b> '+esc(c.tx)+' <small>'+ago(c.ts)+'</small>'+(r.cloud&&c.uid&&FB.user&&c.uid==FB.user.uid?' <button type="button" class="cmd" data-act="cmdel" data-id="'+esc(r.id)+'" data-ts="'+c.ts+'" aria-label="내 댓글 삭제">삭제</button>':'')+'</div>'}).join('')+'<form class="cmf" data-id="'+esc(r.id)+'"><input maxlength="80" placeholder="따뜻한 댓글을 남겨 보세요" aria-label="댓글"><button type="submit">등록</button></form></div></div>'}
 function pickHTML(q){q=(q||'').trim();var L=P.filter(function(p){return !q||(p.n+' '+p.d+' '+p.a).indexOf(q)>=0}).sort(function(a,b){return (has(ST.visited,b.i)?1:0)-(has(ST.visited,a.i)?1:0)});return '<div class="pkh">'+(q?'검색 결과 '+L.length+'곳':'전체 명소 '+L.length+'곳 · 눌러서 선택')+(RC.pi>=0?' · <b>'+esc(P[RC.pi].n)+'</b> 선택됨':'')+'</div>'+(L.length?L.map(function(p){return '<button type="button" class="pk" data-pick="'+p.i+'" aria-pressed="'+(RC.pi==p.i)+'"><i class="rd"></i><span>'+esc(p.n)+'</span><small>'+esc(p.d)+(has(ST.visited,p.i)?' · 다녀온 곳':'')+'</small></button>'}).join(''):'<div class="empty" style="padding:12px">검색 결과가 없어요</div>')}
 function composeHTML(pi){var sel='';if(pi<0)sel='<div class="fl">어디 다녀오셨어요?<div class="srchb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="rcQ" type="search" placeholder="명소 이름이나 시·군을 검색" autocomplete="off"></div><div class="rcres" id="rcRes">'+pickHTML('')+'</div></div>';
 return '<form class="rcf" id="rcForm" data-pi="'+pi+'">'+sel+'<label class="fl">닉네임<input id="rcNick" maxlength="10" value="'+esc(ST.nick)+'" placeholder="예: 찰나러"></label><div class="fl">별점<div class="stp" id="rcSt">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-st="'+n+'" class="'+(n<=RC.st?'on':'')+'" aria-label="'+n+'점">★</button>'}).join('')+'</div></div>'+
@@ -3976,6 +3983,8 @@ if(b.dataset.tg){var k=RC.tg.indexOf(b.dataset.tg);if(k>=0)RC.tg.splice(k,1);els
 if(b.dataset.open){openDetail(+b.dataset.open);return}
 var act=b.dataset.act,id=b.dataset.id;
 if(act=='like'){var cr=FB.cr.filter(function(x){return x.id==id})[0];if(cr){if(!FB.user){toast('공감하려면 로그인이 필요해요');return}var ref=FB.db.collection('reviews').doc(id),has0=cr.lkBy.indexOf(FB.user.uid)>=0;ref.update({lkBy:has0?firebase.firestore.FieldValue.arrayRemove(FB.user.uid):firebase.firestore.FieldValue.arrayUnion(FB.user.uid)}).catch(function(){toast('처리하지 못했어요')});return}if(ST.lk[id])delete ST.lk[id];else ST.lk[id]=1;persist();onChange();return}
+if(act=='rpt'){var cr4=FB.cr.filter(function(x){return x.id==id})[0];if(!cr4)return;if(!FB.user){toast('신고하려면 로그인이 필요해요');return}if((cr4.rpt||[]).indexOf(FB.user.uid)>=0){toast('이미 신고한 후기예요');return}if(b.dataset.arm!='1'){b.dataset.arm='1';b.textContent='한 번 더 누르면 신고돼요';setTimeout(function(){b.dataset.arm='';b.textContent='🚩 신고'},4000);return}FB.db.collection('reviews').doc(id).update({rpt:firebase.firestore.FieldValue.arrayUnion(FB.user.uid)}).then(function(){toast('신고했어요. 확인 후 조치할게요')}).catch(function(){toast('신고하지 못했어요')});return}
+if(act=='cmdel'){var cr5=FB.cr.filter(function(x){return x.id==id})[0];if(!cr5||!FB.user)return;var cc=(cr5.rp||[]).filter(function(c){return String(c.ts)==b.dataset.ts&&c.uid==FB.user.uid})[0];if(!cc)return;FB.db.collection('reviews').doc(id).update({rp:firebase.firestore.FieldValue.arrayRemove(cc)}).then(function(){toast('댓글을 삭제했어요')}).catch(function(){toast('삭제하지 못했어요')});return}
 if(act=='cm'){var c=document.getElementById('cm_'+id);if(c)c.hidden=!c.hidden;return}
 if(act=='del'){var cr2=FB.cr.filter(function(x){return x.id==id})[0];if(cr2){FB.db.collection('reviews').doc(id).delete().then(function(){toast('후기를 삭제했어요')}).catch(function(){toast('삭제하지 못했어요')});return}var nm=b.dataset.name;ST.rv[nm]=(ST.rv[nm]||[]).filter(function(r){return r.id!=id});persist();onChange();toast('후기를 삭제했어요');return}
 if(b.id=='msBtn'||b.id=='msDemo'){var nm2=P[dtOpen].n,was=has(ST.md,nm2),pl=P[dtOpen];function okM(){toggle(ST.md,nm2);persist();var bx=$('msBox');if(bx){bx.classList.toggle('done',!was);$('msBtn').textContent=was?'현장 인증':'성공 ✓'}var dm=$('msDemo');if(dm&&!was)dm.remove();toast(was?'미션을 취소했어요':'미션 성공! 🎉 +2 XP')}
@@ -4004,7 +4013,7 @@ function loadJs(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb
 function fbInit(){if(!FB_CONFIG||FB.ok)return;var B='https://www.gstatic.com/firebasejs/10.12.2/';
 loadJs(B+'firebase-app-compat.js',function(){loadJs(B+'firebase-auth-compat.js',function(){loadJs(B+'firebase-firestore-compat.js',function(){
 try{firebase.initializeApp(FB_CONFIG);FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ok=true}catch(e){toast('서버 설정을 확인해 주세요');return}
-FB.db.collection('reviews').orderBy('ts','desc').limit(300).onSnapshot(function(sn){FB.cr=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.cloud=true;x.n=x.nick||'찰나러';x.name=x.place;x.lkBy=x.lkBy||[];x.rp=x.rp||[];x.mine=!!(FB.user&&x.uid==FB.user.uid);return x});fbRefresh()},function(){});
+FB.db.collection('reviews').orderBy('ts','desc').limit(300).onSnapshot(function(sn){FB.cr=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.cloud=true;x.n=x.nick||'찰나러';x.name=x.place;x.lkBy=x.lkBy||[];x.rp=x.rp||[];x.rpt=x.rpt||[];x.mine=!!(FB.user&&x.uid==FB.user.uid);return x}).filter(function(x){return x.mine||x.rpt.length<3});fbRefresh()},function(){});
 FB.auth.onAuthStateChanged(function(u){FB.user=u;FB.cr.forEach(function(x){x.mine=!!(u&&x.uid==u.uid)});if(u){if(!ST.nick&&u.displayName)ST.nick=u.displayName.slice(0,10);pullUser()}fbRefresh()})})})})}
 function fbRefresh(){try{if(view=='stamp')renderStamps();if(view=='me')renderMe();if(view=='talk')renderTalk();if(dtOpen>=0&&$('rvBox'))refreshReviews(dtOpen)}catch(e){}}
 function fbLogin(){if(typeof askGate=='function'&&!askGate('lgn',fbLogin))return;if(!FB_CONFIG){toast('아직 서버가 연결되지 않았어요 (Firebase 설정 필요)');return}if(!FB.ok){toast('서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요');return}
@@ -4101,7 +4110,7 @@ sec('제2조 (운영자와 서비스의 성격)','<p>서비스는 학교 과제�
 sec('제3조 (약관의 효력과 변경)','<ol><li>이 약관은 이용자가 동의하고 서비스를 이용함으로써 효력이 생깁니다.</li><li>운영자는 관계 법령을 어기지 않는 범위에서 약관을 바꿀 수 있습니다. 바꾸는 경우 시행일과 사유를 시행 <b>7일 전</b>(이용자에게 불리하거나 중요한 변경은 <b>30일 전</b>)부터 서비스 안에 알립니다.</li><li>이용자가 변경된 약관에 동의하지 않으면 서비스 이용을 중단하고 데이터를 삭제할 수 있습니다.</li></ol>')+
 sec('제4조 (이용 계약과 연령)','<ol><li>이용 계약은 이용자가 약관과 개인정보 수집·이용에 동의한 때 성립합니다.</li><li><b>만 14세 미만</b>은 법정대리인의 동의 확인 절차를 두고 있지 않으므로 이 서비스를 이용할 수 없습니다.</li><li>Google 로그인은 선택입니다. 로그인하지 않아도 기본 기능을 쓸 수 있으며, 이 경우 기록과 후기는 이용자의 기기에만 저장됩니다. 다른 이용자와 후기·댓글·공감을 나누려면 로그인해야 합니다.</li></ol>')+
 sec('제5조 (이용자의 의무)','<p>이용자는 다음 행위를 해서는 안 됩니다.</p><ol><li>타인의 권리·명예를 침해하거나 불법·음란·혐오·허위 내용을 게시하는 행위</li><li>타인의 개인정보·초상을 동의 없이 올리는 행위</li><li>위치를 조작해 현장 인증을 하는 행위, 서비스 운영을 방해하는 행위</li><li>사유지·출입금지 구역·위험 지역에 들어가거나 타인의 안전을 해치며 촬영하는 행위</li></ol><p>사진 촬영과 미션은 안전한 범위에서 현지 규칙을 지키며 해 주세요.</p>')+
-sec('제6조 (게시물)','<ol><li>후기·댓글 등 이용자가 올린 게시물의 저작권은 작성자에게 있습니다. 로그인하고 올린 게시물은 서버에 저장되며 다른 이용자에게 닉네임과 함께 공개됩니다.</li><li>작성자는 서비스 안에서 게시물을 공개·표시하는 데 필요한 범위에서 운영자에게 <b>무상·비독점적 이용</b>을 허락합니다. 이 허락은 게시물을 삭제하면 끝납니다.</li><li>작성자는 자신의 후기를 언제든 삭제할 수 있고, 후기를 삭제하면 그 후기의 댓글과 공감도 함께 삭제됩니다. 내가 쓴 댓글만 따로 지우려면 '+OPMAIL+' 로 요청해 주세요.</li><li>게시물이 타인의 권리를 침해한다는 신고가 있으면 정보통신망법에 따라 게시를 임시로 막을 수 있습니다. 신고는 '+OPMAIL+' 로 해 주세요.</li></ol>')+
+sec('제6조 (게시물)','<ol><li>후기·댓글 등 이용자가 올린 게시물의 저작권은 작성자에게 있습니다. 로그인하고 올린 게시물은 서버에 저장되며 다른 이용자에게 닉네임과 함께 공개됩니다.</li><li>작성자는 서비스 안에서 게시물을 공개·표시하는 데 필요한 범위에서 운영자에게 <b>무상·비독점적 이용</b>을 허락합니다. 이 허락은 게시물을 삭제하면 끝납니다.</li><li>작성자는 자신의 후기를 언제든 삭제할 수 있고, 후기를 삭제하면 그 후기의 댓글과 공감도 함께 삭제됩니다. 내가 쓴 댓글은 댓글 옆 “삭제” 버튼으로 직접 지울 수 있습니다.</li><li>로그인한 이용자는 다른 사람의 후기를 앱 안의 “신고” 버튼으로 신고할 수 있습니다. 서로 다른 이용자 3명 이상이 신고하면 그 후기는 다른 이용자에게 자동으로 숨겨지고, 운영자가 확인한 뒤 삭제하거나 복원합니다. 권리침해 신고는 '+OPMAIL+' 로도 할 수 있으며, 정보통신망법에 따라 게시를 임시로 막을 수 있습니다.</li></ol>')+
 sec('제7조 (서비스의 변경·중단)','<p>운영자는 서비스를 개선하거나 운영상 필요한 경우 서비스의 전부 또는 일부를 바꾸거나 중단할 수 있으며, 이 경우 서비스 안에 미리 알립니다. 과제 종료 등으로 서비스를 끝낼 때에는 이용자 데이터를 지체 없이 삭제합니다.</p>')+
 sec('제8조 (이용 제한)','<p>이용자가 이 약관을 어긴 경우 게시물 삭제, 이용 제한 등의 조치를 할 수 있으며, 가능한 경우 사유를 알립니다.</p>')+
 sec('제9조 (책임의 제한)','<ol><li>천재지변, 외부 서비스(지도·로그인·데이터베이스 등)의 장애 등 운영자가 통제할 수 없는 사유로 생긴 손해에 대해서는 책임을 지지 않습니다.</li><li>이용자가 올린 게시물의 내용과 그로 인한 분쟁은 작성자가 책임집니다.</li><li>위 각 항은 운영자의 고의 또는 중대한 과실이 있는 경우와 관계 법령에 따라 책임을 져야 하는 경우에는 적용하지 않습니다.</li></ol>')+
@@ -4116,12 +4125,12 @@ sec('동의를 거부할 권리와 불이익','<p>이용자는 동의를 거부�
 policy:['개인정보 처리방침',
 '<p class="agi">“찰나”(이하 “서비스”)는 「개인정보 보호법」 제30조에 따라 이용자의 개인정보를 어떻게 처리하는지 알리기 위해 이 방침을 공개합니다.</p>'+
 sec('1. 개인정보의 처리 목적','<ul><li>서비스 이용 기록(저장·방문·미션)과 경험치·등급 관리</li><li>Google 로그인에 따른 본인 확인과 기기 간 동기화(선택)</li><li>후기·댓글·공감 공개와 권리침해 신고·분쟁 처리(로그인하고 작성 시)</li></ul>')+
-sec('2. 처리하는 항목과 보유 기간','<ul><li><b>기기 내 저장(필수)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 약관 동의 기록, 화면 설정 → 서버로 전송하지 않으며, 삭제하거나 브라우저 데이터를 지울 때까지 보유</li><li><b>Google 로그인(선택)</b>: 이름, 이메일, 프로필 정보, 고유 식별값(UID) → 동의 철회·계정 삭제 시까지</li><li><b>서버 동기화(로그인 시)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 갱신 시각 → 삭제 요청 시까지</li><li><b>후기·댓글·공감(로그인하고 작성 시)</b>: 후기 내용, 별점, 태그, 댓글 내용, 작성 시각, 닉네임, 작성자 식별값, 작성 당시 등급, 공감한 이용자의 식별값 → 서버(Firestore)에 저장되고 다른 이용자에게 공개되며, 후기 삭제 또는 삭제 요청 시까지 보유 (댓글과 공감은 해당 후기와 함께 삭제)</li><li><b>로그인하지 않고 쓴 후기·댓글</b>: 기기에만 저장되며 서버로 전송되거나 공개되지 않습니다.</li><li><b>자동 생성 정보</b>: 서비스 운영 과정에서 접속 IP, 기기·브라우저 정보, 접속 시각이 수탁자(Google)에 의해 생성될 수 있습니다.</li></ul><p>위치정보는 서버에 저장하지 않으며 별도의 “위치기반서비스 이용약관”을 따릅니다.</p>')+
+sec('2. 처리하는 항목과 보유 기간','<ul><li><b>기기 내 저장(필수)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 약관 동의 기록, 화면 설정 → 서버로 전송하지 않으며, 삭제하거나 브라우저 데이터를 지울 때까지 보유</li><li><b>Google 로그인(선택)</b>: 이름, 이메일, 프로필 정보, 고유 식별값(UID) → 동의 철회·계정 삭제 시까지</li><li><b>서버 동기화(로그인 시)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 갱신 시각 → 삭제 요청 시까지</li><li><b>후기·댓글·공감(로그인하고 작성 시)</b>: 후기 내용, 별점, 태그, 댓글 내용, 작성 시각, 닉네임, 작성자 식별값, 작성 당시 등급, 공감한 이용자와 신고한 이용자의 식별값 → 서버(Firestore)에 저장되고 다른 이용자에게 공개되며, 후기 삭제 또는 삭제 요청 시까지 보유 (댓글과 공감은 해당 후기와 함께 삭제)</li><li><b>로그인하지 않고 쓴 후기·댓글</b>: 기기에만 저장되며 서버로 전송되거나 공개되지 않습니다.</li><li><b>자동 생성 정보</b>: 서비스 운영 과정에서 접속 IP, 기기·브라우저 정보, 접속 시각이 수탁자(Google)에 의해 생성될 수 있습니다.</li></ul><p>위치정보는 서버에 저장하지 않으며 별도의 “위치기반서비스 이용약관”을 따릅니다.</p>')+
 sec('3. 개인정보의 제3자 제공','<p>이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 근거가 있는 경우는 예외입니다. 로그인하고 올린 후기·댓글은 서비스 안에서 다른 이용자에게 닉네임과 함께 공개됩니다.</p>')+
 sec('4. 개인정보 처리의 위탁','<ul><li><b>수탁자</b>: Google LLC (Firebase Authentication · Cloud Firestore)</li><li><b>위탁 업무</b>: 로그인 인증, 기록·후기·댓글 저장</li><li><b>보유·이용 기간</b>: 위탁 계약 및 서비스 이용 종료 시까지</li></ul>')+
 sec('5. 개인정보의 국외 이전','<ul><li><b>이전받는 자</b>: Google LLC (1600 Amphitheatre Parkway, Mountain View, CA, USA) · 문의: policies.google.com/privacy</li><li><b>이전 항목</b>: 위 2항의 Google 로그인·서버 동기화·후기·댓글·공감 정보와 자동 생성 정보</li><li><b>이전 국가·시기·방법</b>: 로그인할 때 또는 기록·후기를 저장할 때 네트워크를 통해 이전됩니다. 데이터베이스는 서울 지역에 두지만, 인증 처리 과정에서 미국 등 해외 서버가 쓰일 수 있습니다.</li><li><b>이용 목적·보유 기간</b>: 로그인 인증과 기록 저장 / 위 4항과 같음</li><li><b>거부 방법과 효과</b>: 로그인하지 않으면 이전되지 않으며, 이 경우에도 기본 기능은 쓸 수 있습니다.</li></ul><p>그 밖에 지도 타일(OpenStreetMap)과 글꼴(Google Fonts)을 불러올 때 이용자의 IP 주소 등 접속 정보가 해당 서버로 전달됩니다.</p>')+
 sec('6. 개인정보의 파기','<p>보유 기간이 끝났거나 이용자가 삭제를 요구하면 지체 없이(늦어도 5일 이내) 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다. 앱의 “내 데이터 삭제”로 직접 삭제할 수 있습니다.</p>')+
-sec('7. 이용자의 권리와 행사 방법','<ul><li>이용자는 언제든 개인정보의 열람, 정정·삭제, 처리 정지, 동의 철회를 요구할 수 있습니다.</li><li>앱에서: 닉네임 수정, 내 후기 삭제(댓글·공감도 함께 삭제), 로그아웃, 위치정보 동의 철회, “내 데이터 삭제”</li><li>내가 쓴 댓글의 개별 삭제 등 앱에서 할 수 없는 요구는 '+OPMAIL+' 로 보내 주세요. 요청을 받으면 10일 이내에 처리하고 결과를 알립니다.</li></ul>')+
+sec('7. 이용자의 권리와 행사 방법','<ul><li>이용자는 언제든 개인정보의 열람, 정정·삭제, 처리 정지, 동의 철회를 요구할 수 있습니다.</li><li>앱에서: 닉네임 수정, 내 후기·댓글 삭제(후기를 지우면 댓글·공감도 함께 삭제), 로그아웃, 위치정보 동의 철회, “내 데이터 삭제”</li><li>앱에서 할 수 없는 요구는 '+OPMAIL+' 로 보내 주세요. 요청을 받으면 10일 이내에 처리하고 결과를 알립니다.</li></ul>')+
 sec('8. 자동 수집 장치','<p>서비스는 쿠키를 광고·분석 목적으로 쓰지 않습니다. 이용자의 기록과 설정은 브라우저의 로컬 저장소에 저장되며, 로그인한 경우 Firebase가 로그인 유지를 위해 브라우저 저장소를 사용합니다. 브라우저 설정에서 삭제할 수 있습니다.</p>')+
 sec('9. 안전성 확보 조치','<ul><li>서버 접근을 제한하는 보안 규칙(Firebase Security Rules) 적용</li><li>통신 구간 암호화(HTTPS)</li><li>Google 계정 인증 사용(서비스는 비밀번호를 받거나 저장하지 않음)</li><li>필요한 최소한의 정보만 수집</li></ul>')+
 sec('10. 만 14세 미만','<p>만 14세 미만 아동의 개인정보는 처리하지 않으며, 이 서비스는 만 14세 이상만 이용할 수 있습니다. 만 14세 미만의 정보가 처리된 사실을 알게 되면 지체 없이 삭제합니다.</p>')+
@@ -4251,3 +4260,5 @@ playSplash();
 requestAnimationFrame(function(){setSheet(1);dims();var f=fitAll();vb.cx=f.cx;vb.cy=f.cy;vb.w=f.w;render()});
 })();
 </script>
+</body>
+</html>
