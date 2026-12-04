@@ -4188,11 +4188,11 @@ if(p=='locOn'){AGCB=function(){renderMe()};AGS.ask=false;AGPREV='none';showAgree
 if(p=='del'){showAgree('del')}});
 
 /* ===== 내 정보 (프로필 · 경험치 · 등급 혜택) ===== */
-var AVS=[['🌱',0],['🌼',0],['🌸',1],['📷',1],['🦊',2],['🐻',2],['🐰',2],['🍁',3],['⛄',3],['🌙',3],['👑',4]];
+var AVS=[['🌱',0],['🐥',0],['🌼',1],['🌸',1],['📸',2],['🐻',2],['🐰',2],['🦊',3],['🍁',3],['🌙',3],['👑',4]];
 var LVB=['지도·저장·후기·미션 기본 기능','프로필 이모지 2종 해금 · 후기 옆에 등급 아이콘 표시','프로필 이모지 3종 해금 · 파란 프로필 테두리','프로필 이모지 3종 해금 · 골드 프로필 테두리','👑 이모지 해금 · 무지개 프로필 테두리'];
 function myAv(){var k=level(),a=ST.av;if(a){for(var i=0;i<AVS.length;i++)if(AVS[i][0]==a&&AVS[i][1]<=k)return a}return LV[k][1]}
 function renderMe(){var el=$('meScr');if(!el)return;var k=level(),l=LV[k],nx=LV[k+1],p=pts(),pct=nx?Math.round((p-l[0])/(nx[0]-l[0])*100):100,u=FB.user,nick=ST.nick||(u&&u.displayName)||'';
-var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v57)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
+var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v58)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
 h+='<form class="nkf" id="nickF"><label for="nkIn">닉네임</label><div><input id="nkIn" maxlength="10" value="'+esc(nick)+'" placeholder="예: 찰나러" autocomplete="off"><button type="submit">저장</button></div></form>';
 h+='<div class="grp">프로필 이모지<small>등급이 오르면 더 열려요!</small></div><div class="avp">'+AVS.map(function(a){var lk=a[1]>k,on=myAv()==a[0];return '<button type="button" class="avb'+(on?' on':'')+(lk?' lk':'')+'" data-e="'+a[0]+'" data-l="'+a[1]+'" aria-pressed="'+on+'" aria-label="'+a[0]+(lk?' (Lv.'+(a[1]+1)+'에 해금)':'')+'">'+a[0]+(lk?'<i>🔒</i>':'')+'</button>'}).join('')+'</div>';
 h+=authBar();
