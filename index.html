@@ -458,6 +458,16 @@ html[data-ui="ios"] .tabs{background:color-mix(in srgb,var(--paper) 66%,transpar
 .lvi{font-style:normal;font-size:13px;margin-left:-2px}
 
 /* 첫 방문 체험형 안내 */
+.agree{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(var(--sat) + 10px) 14px calc(var(--sab) + 10px);background:rgba(24,16,12,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.agree[hidden]{display:none}
+.agc{width:100%;max-height:100%;display:flex;flex-direction:column;border-radius:30px;background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 56px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden}
+.agh{flex:none;padding:18px 20px 10px;display:flex;align-items:center;gap:10px}.agh b{font-size:17px;font-family:var(--f-display)}.agh.big{flex-direction:column;align-items:flex-start;gap:6px;padding-top:24px}.agh.big b{font-size:24px}.agh small{color:var(--muted);font-size:13px}
+.agb{flex:none;width:34px;height:34px;border-radius:12px;font-size:24px;line-height:1;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}
+.agdoc{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 16px 12px;-webkit-overflow-scrolling:touch;font-size:13px;line-height:1.65;color:var(--ink)}.agdoc section{background:color-mix(in srgb,var(--card) 62%,transparent);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px}.agdoc h4{margin:0 0 6px;font-size:13.5px}.agdoc p,.agdoc ul,.agdoc ol{margin:4px 0}.agdoc ul,.agdoc ol{padding-left:18px}.agdoc li{margin:4px 0}.agi{margin:2px 4px 10px!important;color:var(--muted);font-size:12.5px}.agd{margin:6px 4px!important;color:var(--muted);font-size:12px;text-align:right}
+.agr{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;background:color-mix(in srgb,var(--card) 66%,transparent);border:1px solid var(--line);border-radius:18px}.agr.all{font-size:15px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}.agr span{flex:1;font-size:13.5px}.agr em{font-style:normal;font-weight:700;font-size:12px;margin-right:8px}.agr em.rq{color:var(--acc)}.agr em.op{color:var(--muted)}
+.ck{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:var(--card);position:relative;transition:all .15s}.ck[aria-checked="true"]{background:var(--acc);border-color:var(--acc)}.ck[aria-checked="true"]::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.vw{flex:none;font-size:12.5px;color:var(--muted);padding:7px 11px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.vw.lnk{color:var(--acc);font-weight:700;padding:10px 14px}.agn{margin:10px 4px 2px!important;font-size:12px;color:var(--muted)}
+.agf{flex:none;padding:8px 16px 16px;display:flex;flex-direction:column;gap:6px}.agok{height:48px;border-radius:16px;background:var(--acc);color:var(--on-acc);font-size:15.5px;font-weight:700}.agok.danger{background:#B3261E}.agok:disabled{opacity:.35;cursor:not-allowed}.agsub{height:38px;border-radius:14px;color:var(--muted);font-size:13.5px}
+.plc{flex:none;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}.plc>button,.plr{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 16px;font-size:14px;border-top:1px solid var(--line);text-align:left}.plc>button:first-child{border-top:0}.plc i{font-style:normal;color:var(--muted);font-size:20px}.plr button{font-size:13px;color:var(--acc);font-weight:700;padding:8px 0 8px 12px}.plr b{color:var(--acc)}.plc .dng{color:#B3261E}.plc-n{flex:none;display:block;margin:8px 4px 4px;color:var(--muted);font-size:11.5px;line-height:1.5}
 .tour{position:absolute;inset:0;z-index:44;pointer-events:none}.tour[hidden]{display:none}
 .tbk{position:absolute;background:rgba(24,14,8,.62);pointer-events:auto}
 .pmb{position:absolute;top:calc(var(--sat) + 8px);left:50%;transform:translateX(-50%);z-index:2;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
@@ -503,6 +513,7 @@ html[data-ui="ios"] .tabs{background:color-mix(in srgb,var(--paper) 66%,transpar
 
  <div class="devw" id="devw"><div class="phone" id="phone">
   <div class="sb" aria-hidden="true"><span>9:41</span><i class="isl"></i><span class="st"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 17 12"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1-1.1A10.4 10.4 0 008.5.8c-2.8 0-5.4 1.1-7.5 2.8l1 1.1a8.9 8.9 0 016.5-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1-1.1a6.8 6.8 0 00-8.8 0l1 1.1c.9-.8 2.1-1.3 3.4-1.3zm0 3.5c.6 0 1.1.2 1.5.6L8.5 12 7 10c.4-.4.9-.6 1.5-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.5-1 1.5-2S25.800 4.300 25 4z" opacity=".5"/></svg></span></div>
+  <div class="agree" id="agree" role="dialog" aria-modal="true" aria-label="약관 동의" hidden></div>
   <div class="tour" id="tour" hidden aria-live="polite"><div class="tbk"></div><div class="tbk"></div><div class="tbk"></div><div class="tbk"></div><div class="pmb">🧪 연습 모드 · 기록이 저장되지 않아요</div><div class="tring" id="tRing"></div><div class="thand" id="tHand" aria-hidden="true">👆</div><div class="tip" id="tTip"><div class="ttx" id="tTx"></div><div class="tsb" id="tSb"></div><div class="tbt" id="tBt"></div></div></div>
   <div class="splash" id="splash" role="status" aria-label="찰나를 불러오는 중">
    <div class="fx" id="fx2" aria-hidden="true"></div>
@@ -3834,7 +3845,7 @@ var ar=ME.acc?Math.min(Math.max(ME.acc/1000*92/ (111.32*Math.cos(ME[1]*Math.PI/1
 return '<g transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+s.toFixed(4)+')" pointer-events="none"><circle class="pulse" r="22" fill="#2f7cf6" opacity=".22"/><circle r="9" fill="#fff" stroke="rgba(0,0,0,.18)" stroke-width="1"/><circle r="6.2" fill="#2f7cf6"/></g>'}
 function locMsg(t){var m=$('locMsg');if(!m){m=document.createElement('div');m.id='locMsg';m.className='locmsg';$('map').appendChild(m);m.style.cssText='left:50%;transform:translateX(-50%);bottom:auto;top:12px;display:none;position:absolute;z-index:6';}
 m.textContent=t;m.style.display=t?'block':'none';clearTimeout(m._t);if(t)m._t=setTimeout(function(){m.style.display='none'},3200)}
-function startTrack(first){if(!navigator.geolocation){locMsg('이 기기에서는 위치를 쓸 수 없어요');return}
+function startTrack(first){if(!locGate(function(){startTrack(first)}))return;if(!navigator.geolocation){locMsg('이 기기에서는 위치를 쓸 수 없어요');return}
 if(wid!==null){trk=true;if(ME)fly({cx:X(ME[0]),cy:Y(ME[1]),w:Math.min(vb.w,70)},520);return}
 locMsg('내 위치 찾는 중…');
 wid=navigator.geolocation.watchPosition(function(pos){var f=!trk;ME=[pos.coords.longitude,pos.coords.latitude];ME.acc=pos.coords.accuracy;trk=true;$('locBtn').setAttribute('aria-pressed','true');
@@ -3843,7 +3854,7 @@ rr();if(!lastNear||kmBetween(lastNear,ME)>.05){lastNear=ME.slice();if(nearOn&&vi
 function(err){navigator.geolocation.clearWatch(wid);wid=null;trk=false;$('locBtn').setAttribute('aria-pressed','false');var em=err&&err.code==1?'위치 권한을 허용해 주세요':err&&err.code==2?'위치를 알 수 없어요 · 시스템 위치 서비스를 켜 주세요':'위치를 가져오지 못했어요';
 if(err&&err.code==1&&navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(r){locMsg(r.state=='denied'?'위치가 차단돼 있어요 · 주소창 자물쇠에서 허용해 주세요':'이 화면에서는 위치가 막혀 있어요 · 링크를 새 탭에서 열어 주세요')},function(){locMsg(em)})}else locMsg(em)},{enableHighAccuracy:true,timeout:15000,maximumAge:5000})}
 $('locBtn').addEventListener('click',function(){startTrack()});
-function getMe(ok,fail){if(ME){ok();return}if(!navigator.geolocation){fail('이 기기에서는 위치를 쓸 수 없어요');return}
+function getMe(ok,fail){if(!locGate(function(){getMe(ok,fail)}))return;if(ME){ok();return}if(!navigator.geolocation){fail('이 기기에서는 위치를 쓸 수 없어요');return}
 navigator.geolocation.getCurrentPosition(function(pos){ME=[pos.coords.longitude,pos.coords.latitude];ok()},function(err){fail(err&&err.code==1?'위치 권한을 허용해 주세요':'위치를 가져오지 못했어요')},{enableHighAccuracy:false,timeout:9000,maximumAge:600000})}
 function setNear(on){nearOn=on;$('nearBtn').setAttribute('aria-pressed',on);$('nearMsg').textContent=on&&ME?'내 위치 기준 · 직선거리':'';renderList();if(view=='saved')renderSaved()}
 $('nearBtn').addEventListener('click',function(){if(nearOn){setNear(false);return}
@@ -3996,7 +4007,7 @@ try{firebase.initializeApp(FB_CONFIG);FB.auth=firebase.auth();FB.db=firebase.fir
 FB.db.collection('reviews').orderBy('ts','desc').limit(300).onSnapshot(function(sn){FB.cr=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.cloud=true;x.n=x.nick||'찰나러';x.name=x.place;x.lkBy=x.lkBy||[];x.rp=x.rp||[];x.mine=!!(FB.user&&x.uid==FB.user.uid);return x});fbRefresh()},function(){});
 FB.auth.onAuthStateChanged(function(u){FB.user=u;FB.cr.forEach(function(x){x.mine=!!(u&&x.uid==u.uid)});if(u){if(!ST.nick&&u.displayName)ST.nick=u.displayName.slice(0,10);pullUser()}fbRefresh()})})})})}
 function fbRefresh(){try{if(view=='stamp')renderStamps();if(view=='me')renderMe();if(view=='talk')renderTalk();if(dtOpen>=0&&$('rvBox'))refreshReviews(dtOpen)}catch(e){}}
-function fbLogin(){if(!FB_CONFIG){toast('아직 서버가 연결되지 않았어요 (Firebase 설정 필요)');return}if(!FB.ok){toast('서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요');return}
+function fbLogin(){if(typeof askGate=='function'&&!askGate('lgn',fbLogin))return;if(!FB_CONFIG){toast('아직 서버가 연결되지 않았어요 (Firebase 설정 필요)');return}if(!FB.ok){toast('서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요');return}
 FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){toast('로그인했어요 · 기록을 동기화해요')}).catch(function(e){if(e&&e.code=='auth/popup-blocked'){FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(!e||e.code!='auth/popup-closed-by-user')toast('로그인에 실패했어요')})}
 function fbLogout(){if(FB.auth)FB.auth.signOut().then(function(){toast('로그아웃했어요')})}
 function nm2i(a){var o=[];(a||[]).forEach(function(n){P.forEach(function(p){if(p.n==n&&o.indexOf(p.i)<0)o.push(p.i)})});return o}
@@ -4071,11 +4082,97 @@ var OBP=true;try{OBP=!localStorage.getItem('chalna-ob2')||/[?&]tour=1/.test(loca
 function playSplash(){var sp=$('splash'),k=(+document.documentElement.dataset.s)||0;clearTimeout(spTimer);spDone=false;sp.hidden=false;sp.classList.remove('run','out');void sp.offsetWidth;
 [].forEach.call(sp.querySelectorAll('.sp'),function(e,i){e.classList.toggle('off',i!=k)});$('spT').textContent=SN[k]+' 풍경을 불러오는 중';
 sp.classList.add('run');var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=reduce?700:2500;
-function fin(){if(spDone)return;spDone=true;sp.classList.add('out');spTimer=setTimeout(function(){sp.hidden=true;if(OBP){OBP=false;showOb()}},650)}
+function fin(){if(spDone)return;spDone=true;sp.classList.add('out');spTimer=setTimeout(function(){sp.hidden=true;agreeGate(function(){if(OBP){OBP=false;showOb()}})},650)}
 sp.onclick=fin;var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
 Promise.all([fr.catch(function(){}),new Promise(function(r){spTimer=setTimeout(r,wait)})]).then(fin)}
 $('replay').onclick=function(){playSplash()};
 
+
+/* ===== 약관 동의 (이용약관 · 개인정보 · 위치정보) ===== */
+var OPNAME='J. (찰나 제작자)',OPMAIL='2025909002@shingu.ac.kr',EFF='2026년 12월 4일';
+var AGV=2,AG=null;try{AG=JSON.parse(localStorage.getItem('chalna-agree')||'null');if(AG&&AG.v!=AGV)AG=null}catch(e){AG=null}
+var AGS={age:false,terms:false,priv:false,loc:false,ask:false},AGCB=null,AGM='main',AGK='loc',AGDOC='',AGPREV='main';
+function sec(h,b){return '<section><h4>'+h+'</h4>'+b+'</section>'}
+var CTC='<p>운영자: '+OPNAME+'<br>이메일: <b>'+OPMAIL+'</b></p>';
+var DOCS={
+terms:['서비스 이용약관',
+sec('제1조 (목적)','<p>이 약관은 “찰나”(이하 “서비스”)가 제공하는 경기도 사진 명소 안내·기록 서비스의 이용과 관련하여, 서비스 운영자(이하 “운영자”)와 이용자 사이의 권리·의무 및 책임사항, 그 밖에 필요한 사항을 정하는 것을 목적으로 합니다.</p>')+
+sec('제2조 (운영자와 서비스의 성격)','<p>서비스는 학교 과제로 제작·운영되는 <b>비영리 서비스</b>이며 이용 요금이 없습니다.</p>'+CTC+'<p>서비스가 제공하는 명소 정보, 절정 시기, 시간대, 일출·일몰, 길찾기 연결 정보는 참고용이며 정확성·최신성을 보장하지 않습니다. 방문 전 운영 여부와 입장 조건을 직접 확인해 주세요.</p>')+
+sec('제3조 (약관의 효력과 변경)','<ol><li>이 약관은 이용자가 동의하고 서비스를 이용함으로써 효력이 생깁니다.</li><li>운영자는 관계 법령을 어기지 않는 범위에서 약관을 바꿀 수 있습니다. 바꾸는 경우 시행일과 사유를 시행 <b>7일 전</b>(이용자에게 불리하거나 중요한 변경은 <b>30일 전</b>)부터 서비스 안에 알립니다.</li><li>이용자가 변경된 약관에 동의하지 않으면 서비스 이용을 중단하고 데이터를 삭제할 수 있습니다.</li></ol>')+
+sec('제4조 (이용 계약과 연령)','<ol><li>이용 계약은 이용자가 약관과 개인정보 수집·이용에 동의한 때 성립합니다.</li><li><b>만 14세 미만</b>은 법정대리인의 동의 확인 절차를 두고 있지 않으므로 이 서비스를 이용할 수 없습니다.</li><li>Google 로그인은 선택입니다. 로그인하지 않아도 기본 기능을 쓸 수 있으며, 이 경우 기록과 후기는 이용자의 기기에만 저장됩니다. 다른 이용자와 후기·댓글·공감을 나누려면 로그인해야 합니다.</li></ol>')+
+sec('제5조 (이용자의 의무)','<p>이용자는 다음 행위를 해서는 안 됩니다.</p><ol><li>타인의 권리·명예를 침해하거나 불법·음란·혐오·허위 내용을 게시하는 행위</li><li>타인의 개인정보·초상을 동의 없이 올리는 행위</li><li>위치를 조작해 현장 인증을 하는 행위, 서비스 운영을 방해하는 행위</li><li>사유지·출입금지 구역·위험 지역에 들어가거나 타인의 안전을 해치며 촬영하는 행위</li></ol><p>사진 촬영과 미션은 안전한 범위에서 현지 규칙을 지키며 해 주세요.</p>')+
+sec('제6조 (게시물)','<ol><li>후기·댓글 등 이용자가 올린 게시물의 저작권은 작성자에게 있습니다. 로그인하고 올린 게시물은 서버에 저장되며 다른 이용자에게 닉네임과 함께 공개됩니다.</li><li>작성자는 서비스 안에서 게시물을 공개·표시하는 데 필요한 범위에서 운영자에게 <b>무상·비독점적 이용</b>을 허락합니다. 이 허락은 게시물을 삭제하면 끝납니다.</li><li>작성자는 자신의 후기를 언제든 삭제할 수 있고, 후기를 삭제하면 그 후기의 댓글과 공감도 함께 삭제됩니다. 내가 쓴 댓글만 따로 지우려면 '+OPMAIL+' 로 요청해 주세요.</li><li>게시물이 타인의 권리를 침해한다는 신고가 있으면 정보통신망법에 따라 게시를 임시로 막을 수 있습니다. 신고는 '+OPMAIL+' 로 해 주세요.</li></ol>')+
+sec('제7조 (서비스의 변경·중단)','<p>운영자는 서비스를 개선하거나 운영상 필요한 경우 서비스의 전부 또는 일부를 바꾸거나 중단할 수 있으며, 이 경우 서비스 안에 미리 알립니다. 과제 종료 등으로 서비스를 끝낼 때에는 이용자 데이터를 지체 없이 삭제합니다.</p>')+
+sec('제8조 (이용 제한)','<p>이용자가 이 약관을 어긴 경우 게시물 삭제, 이용 제한 등의 조치를 할 수 있으며, 가능한 경우 사유를 알립니다.</p>')+
+sec('제9조 (책임의 제한)','<ol><li>천재지변, 외부 서비스(지도·로그인·데이터베이스 등)의 장애 등 운영자가 통제할 수 없는 사유로 생긴 손해에 대해서는 책임을 지지 않습니다.</li><li>이용자가 올린 게시물의 내용과 그로 인한 분쟁은 작성자가 책임집니다.</li><li>위 각 항은 운영자의 고의 또는 중대한 과실이 있는 경우와 관계 법령에 따라 책임을 져야 하는 경우에는 적용하지 않습니다.</li></ol>')+
+sec('제10조 (문의와 분쟁)','<p>서비스에 관한 문의와 불만은 '+OPMAIL+' 로 보내 주세요. 이 약관은 대한민국 법령에 따라 해석되며, 분쟁에는 민사소송법상 관할 법원이 적용됩니다.</p>')+
+'<p class="agd">시행일: '+EFF+'</p>'],
+consent:['개인정보 수집·이용 동의서',
+'<p class="agi">개인정보 보호법 제15조에 따라 아래 내용을 알려드립니다. 전체 내용은 “개인정보 처리방침”에서 볼 수 있어요.</p>'+
+sec('① 필수 · 서비스 이용 (기기에만 저장)','<ul><li><b>항목</b>: 저장한 장소, 다녀온 곳, 미션 성공 기록, 닉네임, 프로필 이모지, 약관 동의 기록, 화면 설정</li><li><b>목적</b>: 기록·경험치·등급 표시, 서비스 이용 기록 관리</li><li><b>보유 기간</b>: 이용자가 삭제하거나 브라우저 데이터를 지울 때까지</li><li>이 항목은 <b>서버로 전송하지 않고</b> 이용자의 기기 브라우저에만 저장됩니다.</li></ul>')+
+sec('② 선택 · Google 로그인 시','<ul><li><b>항목</b>: Google 계정의 이름·이메일·프로필 정보, 계정 고유 식별값(UID), 위 ①의 기록, 그리고 로그인하고 남긴 후기·댓글·공감(후기 내용·별점·태그·댓글 내용·작성 시각·닉네임·작성 당시 등급·작성자 식별값)</li><li><b>목적</b>: 본인 확인, 기기 간 기록 동기화, 후기·댓글 공개</li><li><b>보유 기간</b>: 이용자가 삭제 또는 동의를 철회할 때까지</li><li>로그인하고 올린 후기·댓글은 <b>서버에 저장되고 다른 이용자에게 닉네임과 함께 공개</b>됩니다. 로그인하지 않고 쓴 후기는 기기에만 저장되고 공개되지 않습니다.</li><li>이 동의는 <b>로그인을 처음 누를 때 따로</b> 받습니다.</li></ul>')+
+sec('동의를 거부할 권리와 불이익','<p>이용자는 동의를 거부할 수 있습니다. 필수 항목(①)에 동의하지 않으면 서비스를 이용할 수 없습니다. 선택 항목(②)에 동의하지 않아도 로그인 외의 모든 기본 기능을 이용할 수 있습니다.</p>')+
+'<p><button type="button" class="vw lnk" data-d="policy">개인정보 처리방침 전문 보기 ›</button></p>'],
+policy:['개인정보 처리방침',
+'<p class="agi">“찰나”(이하 “서비스”)는 「개인정보 보호법」 제30조에 따라 이용자의 개인정보를 어떻게 처리하는지 알리기 위해 이 방침을 공개합니다.</p>'+
+sec('1. 개인정보의 처리 목적','<ul><li>서비스 이용 기록(저장·방문·미션)과 경험치·등급 관리</li><li>Google 로그인에 따른 본인 확인과 기기 간 동기화(선택)</li><li>후기·댓글·공감 공개와 권리침해 신고·분쟁 처리(로그인하고 작성 시)</li></ul>')+
+sec('2. 처리하는 항목과 보유 기간','<ul><li><b>기기 내 저장(필수)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 약관 동의 기록, 화면 설정 → 서버로 전송하지 않으며, 삭제하거나 브라우저 데이터를 지울 때까지 보유</li><li><b>Google 로그인(선택)</b>: 이름, 이메일, 프로필 정보, 고유 식별값(UID) → 동의 철회·계정 삭제 시까지</li><li><b>서버 동기화(로그인 시)</b>: 저장한 장소, 다녀온 곳, 미션 기록, 닉네임, 프로필 이모지, 갱신 시각 → 삭제 요청 시까지</li><li><b>후기·댓글·공감(로그인하고 작성 시)</b>: 후기 내용, 별점, 태그, 댓글 내용, 작성 시각, 닉네임, 작성자 식별값, 작성 당시 등급, 공감한 이용자의 식별값 → 서버(Firestore)에 저장되고 다른 이용자에게 공개되며, 후기 삭제 또는 삭제 요청 시까지 보유 (댓글과 공감은 해당 후기와 함께 삭제)</li><li><b>로그인하지 않고 쓴 후기·댓글</b>: 기기에만 저장되며 서버로 전송되거나 공개되지 않습니다.</li><li><b>자동 생성 정보</b>: 서비스 운영 과정에서 접속 IP, 기기·브라우저 정보, 접속 시각이 수탁자(Google)에 의해 생성될 수 있습니다.</li></ul><p>위치정보는 서버에 저장하지 않으며 별도의 “위치기반서비스 이용약관”을 따릅니다.</p>')+
+sec('3. 개인정보의 제3자 제공','<p>이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 근거가 있는 경우는 예외입니다. 로그인하고 올린 후기·댓글은 서비스 안에서 다른 이용자에게 닉네임과 함께 공개됩니다.</p>')+
+sec('4. 개인정보 처리의 위탁','<ul><li><b>수탁자</b>: Google LLC (Firebase Authentication · Cloud Firestore)</li><li><b>위탁 업무</b>: 로그인 인증, 기록·후기·댓글 저장</li><li><b>보유·이용 기간</b>: 위탁 계약 및 서비스 이용 종료 시까지</li></ul>')+
+sec('5. 개인정보의 국외 이전','<ul><li><b>이전받는 자</b>: Google LLC (1600 Amphitheatre Parkway, Mountain View, CA, USA) · 문의: policies.google.com/privacy</li><li><b>이전 항목</b>: 위 2항의 Google 로그인·서버 동기화·후기·댓글·공감 정보와 자동 생성 정보</li><li><b>이전 국가·시기·방법</b>: 로그인할 때 또는 기록·후기를 저장할 때 네트워크를 통해 이전됩니다. 데이터베이스는 서울 지역에 두지만, 인증 처리 과정에서 미국 등 해외 서버가 쓰일 수 있습니다.</li><li><b>이용 목적·보유 기간</b>: 로그인 인증과 기록 저장 / 위 4항과 같음</li><li><b>거부 방법과 효과</b>: 로그인하지 않으면 이전되지 않으며, 이 경우에도 기본 기능은 쓸 수 있습니다.</li></ul><p>그 밖에 지도 타일(OpenStreetMap)과 글꼴(Google Fonts)을 불러올 때 이용자의 IP 주소 등 접속 정보가 해당 서버로 전달됩니다.</p>')+
+sec('6. 개인정보의 파기','<p>보유 기간이 끝났거나 이용자가 삭제를 요구하면 지체 없이(늦어도 5일 이내) 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다. 앱의 “내 데이터 삭제”로 직접 삭제할 수 있습니다.</p>')+
+sec('7. 이용자의 권리와 행사 방법','<ul><li>이용자는 언제든 개인정보의 열람, 정정·삭제, 처리 정지, 동의 철회를 요구할 수 있습니다.</li><li>앱에서: 닉네임 수정, 내 후기 삭제(댓글·공감도 함께 삭제), 로그아웃, 위치정보 동의 철회, “내 데이터 삭제”</li><li>내가 쓴 댓글의 개별 삭제 등 앱에서 할 수 없는 요구는 '+OPMAIL+' 로 보내 주세요. 요청을 받으면 10일 이내에 처리하고 결과를 알립니다.</li></ul>')+
+sec('8. 자동 수집 장치','<p>서비스는 쿠키를 광고·분석 목적으로 쓰지 않습니다. 이용자의 기록과 설정은 브라우저의 로컬 저장소에 저장되며, 로그인한 경우 Firebase가 로그인 유지를 위해 브라우저 저장소를 사용합니다. 브라우저 설정에서 삭제할 수 있습니다.</p>')+
+sec('9. 안전성 확보 조치','<ul><li>서버 접근을 제한하는 보안 규칙(Firebase Security Rules) 적용</li><li>통신 구간 암호화(HTTPS)</li><li>Google 계정 인증 사용(서비스는 비밀번호를 받거나 저장하지 않음)</li><li>필요한 최소한의 정보만 수집</li></ul>')+
+sec('10. 만 14세 미만','<p>만 14세 미만 아동의 개인정보는 처리하지 않으며, 이 서비스는 만 14세 이상만 이용할 수 있습니다. 만 14세 미만의 정보가 처리된 사실을 알게 되면 지체 없이 삭제합니다.</p>')+
+sec('11. 개인정보 보호책임자와 열람청구 접수','<p>개인정보 보호책임자와 열람청구 접수·처리 담당은 같은 사람입니다.</p>'+CTC)+
+sec('12. 권익침해 구제 방법','<ul><li>개인정보침해 신고센터 118 (privacy.kisa.or.kr)</li><li>개인정보 분쟁조정위원회 1833-6972 (kopico.go.kr)</li><li>대검찰청 사이버수사과 1301 (spo.go.kr)</li><li>경찰청 사이버범죄 신고시스템 182 (ecrm.police.go.kr)</li></ul>')+
+sec('13. 방침의 변경','<p>내용이 바뀌면 시행 7일 전(중요한 변경은 30일 전)부터 서비스 안에 알립니다.</p>')+
+'<p class="agd">시행일: '+EFF+'</p>'],
+loc:['위치기반서비스 이용약관',
+'<p class="agi">「위치정보의 보호 및 이용 등에 관한 법률」에 따라 위치 이용에 관한 내용을 알려드립니다.</p>'+
+sec('제1조 (목적)','<p>이 약관은 운영자가 제공하는 위치기반서비스의 이용과 개인위치정보의 보호에 관한 운영자와 이용자의 권리·의무를 정합니다.</p>')+
+sec('제2조 (운영자)','<p>서비스는 학교 과제로 만든 비영리 서비스입니다.</p>'+CTC+'<p>이 서비스는 이용자의 위치를 서버에 수집·저장하지 않지만, 이용자 보호를 위해 위치정보법의 동의 절차에 맞춰 안내하고 동의를 받습니다.</p>')+
+sec('제3조 (서비스 내용)','<ul><li>현장 인증 미션: 내 위치가 명소 500m 안인지 확인</li><li>내 주변: 내 위치에서 명소까지의 거리 표시·정렬</li><li>지도에 내 위치 표시</li></ul><p>이용 요금은 없습니다.</p>')+
+sec('제4조 (개인위치정보의 수집·이용)','<ul><li><b>수집 방법</b>: 이용자가 허용한 브라우저 위치 권한으로 기기의 위치(GPS·Wi-Fi 등)를 확인</li><li><b>처리</b>: 이용 중 이용자의 기기 안에서만 거리 계산에 쓰며, <b>서버로 보내거나 저장하지 않습니다</b>. 화면을 닫으면 사라집니다.</li><li><b>보유 기간</b>: 저장하지 않음</li><li>이용자의 동의 없이 약관에 밝힌 범위를 넘어 이용하거나 제3자에게 제공하지 않습니다.</li></ul>')+
+sec('제5조 (이용자의 권리)','<ol><li>이용자는 동의를 언제든 <b>철회</b>할 수 있습니다. “내 정보 → 약관과 개인정보 → 위치정보 동의 철회”를 누르거나 브라우저의 위치 권한을 해제하세요.</li><li>이용자는 개인위치정보의 이용·제공 사실 확인 자료의 열람·고지, 오류 정정을 요구할 수 있습니다. 이 서비스는 위치를 저장하지 않으므로 해당 자료가 없을 수 있습니다.</li><li>동의하지 않아도 지도, 후기, 저장 같은 기능은 그대로 쓸 수 있습니다. 현장 인증은 시연 건너뛰기로 대체할 수 있습니다.</li></ol>')+
+sec('제6조 (만 14세 미만)','<p>만 14세 미만의 개인위치정보는 처리하지 않으며, 만 14세 미만은 이 서비스를 이용할 수 없습니다.</p>')+
+sec('제7조 (손해배상과 분쟁)','<p>운영자가 위치정보법을 어겨 이용자에게 손해가 생기면 법에 따라 배상합니다. 분쟁은 방송미디어통신위원회의 조정을 신청할 수 있습니다.</p>')+
+sec('제8조 (문의)','<p>위치정보 관리책임자는 운영자입니다.</p>'+CTC)+
+'<p class="agd">시행일: '+EFF+'</p>']};
+var ASK={loc:['위치정보 이용 동의','현장 인증·내 주변·내 위치 표시에 위치를 써요. 위치는 기기 안에서만 계산하고 서버에 저장하지 않아요. 동의하지 않아도 다른 기능은 그대로 쓸 수 있어요.','위치기반서비스 이용약관에 동의해요','loc','동의하고 계속'],
+lgn:['Google 로그인 동의','로그인하면 Google 계정의 이름·이메일·프로필 정보로 본인을 확인하고, 기록과 후기를 서버(Firebase)에 저장해 기기 간에 이어줘요. 일부 정보는 해외 서버를 거칠 수 있어요. 동의하지 않아도 로그인 없이 쓸 수 있어요.','로그인 시 개인정보 수집·이용에 동의해요','consent','동의하고 로그인']};
+function agreed(){return !!AG}
+function saveAG(){try{localStorage.setItem('chalna-agree',JSON.stringify(AG))}catch(e){}}
+function ckRow(k,req,label,doc){return '<div class="agr"><button type="button" class="ck" role="checkbox" data-k="'+k+'" aria-checked="'+AGS[k]+'" aria-label="'+label+'"></button><span><em class="'+(req?'rq':'op')+'">'+(req?'필수':'선택')+'</em>'+label+'</span>'+(doc?'<button type="button" class="vw" data-d="'+doc+'">보기</button>':'')+'</div>'}
+function agreeRender(){var el=$('agree'),h='';
+if(AGM=='doc'){var d=DOCS[AGDOC];h='<div class="agh"><button type="button" class="agb" id="agBack" aria-label="뒤로">‹</button><b>'+d[0]+'</b></div><div class="agdoc">'+d[1]+'</div><div class="agf"><button type="button" class="agok" id="agBack2">확인</button></div>'}
+else if(AGM=='del'){h='<div class="agh"><b>내 데이터 삭제</b></div><div class="agdoc"><section><p>이 기기에 저장된 <b>저장한 곳 · 다녀온 곳 · 미션 기록 · 닉네임 · 프로필</b>을 지워요. 로그인 상태라면 서버에 동기화된 기록도 지우고 로그아웃해요.</p></section><section><p>작성한 후기는 각 후기에서 직접 삭제할 수 있어요. 삭제한 데이터는 되돌릴 수 없어요.</p></section></div><div class="agf"><button type="button" class="agok danger" id="agDelGo">삭제하기</button><button type="button" class="agsub" id="agCancel">취소</button></div>'}
+else if(AGM=='ask'){var a=ASK[AGK];h='<div class="agh"><b>'+a[0]+'</b></div><div class="agdoc"><section><p>'+a[1]+'</p></section>'+ckRow('ask',false,a[2],a[3])+'</div><div class="agf"><button type="button" class="agok" id="agAskGo"'+(AGS.ask?'':' disabled')+'>'+a[4]+'</button><button type="button" class="agsub" id="agCancel">지금은 안 할래요</button></div>'}
+else{var all=AGS.age&&AGS.terms&&AGS.priv&&AGS.loc;h='<div class="agh big"><b>찰나 이용 동의</b><small>서비스를 쓰려면 아래 항목에 동의해 주세요.</small></div><div class="agdoc"><div class="agr all"><button type="button" class="ck" role="checkbox" data-k="all" aria-checked="'+all+'" aria-label="전체 동의"></button><span><b>전체 동의</b></span></div>'+ckRow('age',true,'만 14세 이상이에요','')+ckRow('terms',true,'서비스 이용약관','terms')+ckRow('priv',true,'개인정보 수집·이용','consent')+ckRow('loc',false,'위치기반서비스 이용약관','loc')+'<p class="agn">선택 항목에 동의하지 않아도 지도·후기·저장은 쓸 수 있어요. Google 로그인과 위치 기능은 처음 쓸 때 따로 동의를 받아요. 동의는 내 정보에서 언제든 바꿀 수 있어요.</p></div><div class="agf"><button type="button" class="agok" id="agGo"'+((AGS.age&&AGS.terms&&AGS.priv)?'':' disabled')+'>동의하고 시작하기</button></div>'}
+el.innerHTML='<div class="agc">'+h+'</div>'}
+function showAgree(m,k){AGM=m;if(k)AGK=k;$('agree').hidden=false;agreeRender();var d=$('agree').querySelector('.agdoc');if(d)d.scrollTop=0}
+function openAgree(cb){AGCB=cb||null;AGS={age:!!AG,terms:!!AG,priv:!!AG,loc:!!(AG&&AG.loc),ask:false};showAgree('main')}
+function closeAgree(){$('agree').hidden=true;var cb=AGCB;AGCB=null;if(cb)cb()}
+function agreeGate(cb){if(agreed()){cb();return}openAgree(cb)}
+function askGate(k,cb){if(AG&&AG[k=='lgn'?'lgn':'loc'])return true;if(!agreed()){openAgree(function(){askGate(k,cb)});return false}AGCB=cb;AGS.ask=false;AGPREV='none';showAgree('ask',k);return false}
+function locGate(cb){return askGate('loc',cb)}
+$('agree').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+if(t.classList.contains('ck')){var k=t.dataset.k;if(k=='all'){var v=!(AGS.age&&AGS.terms&&AGS.priv&&AGS.loc);AGS.age=AGS.terms=AGS.priv=AGS.loc=v}else AGS[k]=!AGS[k];agreeRender();return}
+if(t.classList.contains('vw')){if(AGM!='doc')AGPREV=AGM=='main'?'main':AGM=='ask'?'ask':'none';AGDOC=t.dataset.d;showAgree('doc');return}
+if(t.id=='agBack'||t.id=='agBack2'){if(AGPREV=='none'){$('agree').hidden=true;AGCB=AGCB;return}showAgree(AGPREV);return}
+if(t.id=='agGo'&&AGS.age&&AGS.terms&&AGS.priv){AG={v:AGV,ts:Date.now(),loc:AGS.loc?1:0,lgn:0};saveAG();closeAgree();return}
+if(t.id=='agAskGo'&&AGS.ask){AG=AG||{v:AGV,ts:Date.now()};AG[AGK=='lgn'?'lgn':'loc']=1;saveAG();closeAgree();return}
+if(t.id=='agCancel'){AGCB=null;$('agree').hidden=true;return}
+if(t.id=='agDelGo'){wipeMe();return}});
+function wipeMe(){ST.saved=[];ST.visited=[];ST.md=[];ST.nick='';ST.av='';ST.rv={};persist();var u=FB.user;if(u&&FB.db){try{FB.db.collection('users').doc(u.uid).delete().catch(function(){})}catch(e){}}if(FB.auth&&u)FB.auth.signOut();$('agree').hidden=true;renderMe();render();toast('내 데이터를 삭제했어요')}
+function policyHtml(){var L=AG&&AG.loc,G=AG&&AG.lgn;return '<div class="grp">약관과 개인정보</div><div class="plc"><button type="button" data-p="terms">서비스 이용약관<i>›</i></button><button type="button" data-p="policy">개인정보 처리방침<i>›</i></button><button type="button" data-p="consent">개인정보 수집·이용 동의서<i>›</i></button><button type="button" data-p="loc">위치기반서비스 이용약관<i>›</i></button><div class="plr"><span>위치정보 동의 <b>'+(L?'동의함':'동의 안 함')+'</b></span><button type="button" data-p="'+(L?'locOff':'locOn')+'">'+(L?'철회':'동의')+'</button></div><div class="plr"><span>Google 로그인 동의 <b>'+(G?'동의함':'동의 안 함')+'</b></span>'+(G?'<button type="button" data-p="lgnOff">철회</button>':'')+'</div><button type="button" class="dng" data-p="del">내 데이터 삭제</button></div><small class="plc-n">문의·삭제 요청: '+OPMAIL+'</small>'}
+$('meScr').addEventListener('click',function(e){var b=e.target.closest('.plc [data-p]');if(!b)return;var p=b.dataset.p;
+if(DOCS[p]){AGPREV='none';AGDOC=p;showAgree('doc');return}
+if(p=='locOff'){if(AG){AG.loc=0;saveAG()}renderMe();toast('위치정보 동의를 철회했어요');return}
+if(p=='lgnOff'){if(AG){AG.lgn=0;saveAG()}if(FB.auth&&FB.user)FB.auth.signOut();renderMe();toast('로그인 동의를 철회하고 로그아웃했어요');return}
+if(p=='locOn'){AGCB=function(){renderMe()};AGS.ask=false;AGPREV='none';showAgree('ask','loc');return}
+if(p=='del'){showAgree('del')}});
 
 /* ===== 내 정보 (프로필 · 경험치 · 등급 혜택) ===== */
 var AVS=[['🌱',0],['🌼',0],['🌸',1],['📷',1],['🦊',2],['🐻',2],['🐰',2],['🍁',3],['⛄',3],['🌙',3],['👑',4]];
@@ -4093,7 +4190,7 @@ h+='<div class="soon">🎁 제휴 카페·전시 할인 같은 현실 혜택은 
 h+='<div class="grp">내 기록</div><div class="sts"><div><b>'+ST.visited.length+'</b><small>다녀온 곳</small></div><div><b>'+ST.md.length+'</b><small>미션 성공</small></div><div><b>'+myCount()+'</b><small>쓴 후기</small></div><div><b>'+ST.saved.length+'</b><small>저장한 곳</small></div></div>';
 var nb=BDG.filter(function(b){return b[3]()}).length;
 h+='<div class="grp">뱃지<small>'+nb+' / '+BDG.length+'</small></div><div class="bdg">'+BDG.map(function(b){var on=b[3]();return '<div class="bd1'+(on?' on':'')+'"><span>'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join('')+'</div>';
-h+='<button type="button" class="obre" id="obRe">앱 체험 다시 해보기</button>';h+=uiSeg();
+h+=policyHtml();h+='<button type="button" class="obre" id="obRe">앱 체험 다시 해보기</button>';h+=uiSeg();
 el.innerHTML=h}
 $('meScr').addEventListener('click',function(e){var fb=e.target.closest('#fbIn,#fbOut');if(fb){fb.id=='fbIn'?fbLogin():fbLogout();return}
 var a=e.target.closest('.avb');if(a){if(+a.dataset.l>level()){toast('Lv.'+(+a.dataset.l+1)+' '+LV[+a.dataset.l][2]+'부터 쓸 수 있어요');return}ST.av=a.dataset.e;persist();renderMe();return}});
