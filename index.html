@@ -275,7 +275,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .gnote{font-size:11.5px;color:var(--muted);margin:0}
 .shoot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
 .shoot p{margin:0;font-size:14px;line-height:1.65}
-.shoot .stip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.shoot .stip i{flex:none;font-style:normal;font-size:18px;line-height:1.3}.shoot .stip div{display:flex;flex-direction:column;gap:2px;min-width:0}.shoot .stip b{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.02em}.shoot .stip span{font-size:13px;line-height:1.55;color:var(--ink)}
+.stip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.stip.tipc{margin-top:-4px}.stip i{flex:none;font-style:normal;font-size:18px;line-height:1.3}.stip div{display:flex;flex-direction:column;gap:2px;min-width:0}.stip b{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.02em}.stip span{font-size:13px;line-height:1.55;color:var(--ink)}
 .bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 18px calc(10px + var(--sab));background:linear-gradient(to top,var(--paper) 72%,transparent);pointer-events:none}
 .bar>*{pointer-events:auto}
 .btn{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:var(--paper);transition:all .25s}
@@ -3870,6 +3870,8 @@ if(err&&err.code==1&&navigator.permissions&&navigator.permissions.query){navigat
 $('locBtn').addEventListener('click',function(){startTrack()});
 function getMe(ok,fail){if(!locGate(function(){getMe(ok,fail)}))return;if(ME){ok();return}if(!navigator.geolocation){fail('이 기기에서는 위치를 쓸 수 없어요');return}
 navigator.geolocation.getCurrentPosition(function(pos){ME=[pos.coords.longitude,pos.coords.latitude];ok()},function(err){fail(err&&err.code==1?'위치 권한을 허용해 주세요':'위치를 가져오지 못했어요')},{enableHighAccuracy:false,timeout:9000,maximumAge:600000})}
+function getFresh(ok,fail){if(!locGate(function(){getFresh(ok,fail)}))return;if(!navigator.geolocation){fail('이 기기에서는 위치를 쓸 수 없어요');return}
+navigator.geolocation.getCurrentPosition(function(pos){ME=[pos.coords.longitude,pos.coords.latitude];ok()},function(err){fail(err&&err.code==1?'위치 권한을 허용해 주세요':err&&err.code==2?'위치를 알 수 없어요 · 시스템 위치 서비스를 켜 주세요':'위치를 가져오지 못했어요')},{enableHighAccuracy:true,timeout:12000,maximumAge:0})}
 function setNear(on){nearOn=on;$('nearBtn').setAttribute('aria-pressed',on);$('nearMsg').textContent=on&&ME?'내 위치 기준 · 직선거리':'';renderList();if(view=='saved')renderSaved()}
 $('nearBtn').addEventListener('click',function(){if(nearOn){setNear(false);return}
 $('nearMsg').textContent='위치 찾는 중…';
@@ -4008,7 +4010,7 @@ if(act=='cmdel'){var cr5=FB.cr.filter(function(x){return x.id==id})[0];if(!cr5||
 if(act=='cm'){var c=document.getElementById('cm_'+id);if(c)c.hidden=!c.hidden;return}
 if(act=='del'){var cr2=FB.cr.filter(function(x){return x.id==id})[0];if(cr2){FB.db.collection('reviews').doc(id).delete().then(function(){toast('후기를 삭제했어요')}).catch(function(){toast('삭제하지 못했어요')});return}var nm=b.dataset.name;ST.rv[nm]=(ST.rv[nm]||[]).filter(function(r){return r.id!=id});persist();onChange();toast('후기를 삭제했어요');return}
 if(b.id=='msBtn'||b.id=='msDemo'){var nm2=P[dtOpen].n,was=has(ST.md,nm2),pl=P[dtOpen];function okM(){toggle(ST.md,nm2);persist();var bx=$('msBox');if(bx){bx.classList.toggle('done',!was);$('msBtn').textContent=was?'현장 인증':'성공 ✓'}var dm=$('msDemo');if(dm&&!was)dm.remove();toast(was?'미션을 취소했어요':'미션 성공! 🎉 +2 XP')}
-if(was){okM();return}if(b.id=='msDemo'){okM();return}$('msBtn').textContent='위치 확인 중…';getMe(function(){var km=kmBetween(ME,pl.ll);if(km<=.5)okM();else{$('msBtn').textContent='현장 인증';toast('아직 '+fmtKm(km)+' 떨어져 있어요 · 명소 500m 안에서 인증할 수 있어요')}},function(m){$('msBtn').textContent='현장 인증';toast(m)});return}});
+if(was){okM();return}if(b.id=='msDemo'){okM();return}$('msBtn').textContent='위치 확인 중…';getFresh(function(){var km=kmBetween(ME,pl.ll);if(km<=.5)okM();else{$('msBtn').textContent='현장 인증';toast('아직 '+fmtKm(km)+' 떨어져 있어요 · 명소 500m 안에서 인증할 수 있어요')}},function(m){$('msBtn').textContent='현장 인증';toast(m)});return}});
 root.addEventListener('input',function(e){if(e.target.id=='rcQ')$('rcRes').innerHTML=pickHTML(e.target.value)});
 root.addEventListener('submit',function(e){e.preventDefault();var f=e.target;
 if(f.id=='rcForm'){var pi=+f.dataset.pi;if(pi<0)pi=RC.pi;if(pi<0){toast('후기를 남길 명소를 먼저 골라 주세요');return}if(!cleanGate([[$('rcTx').value,$('rcTx')]]))return;var ok=addReview(P[pi].n,'',RC.st,RC.tg,$('rcTx').value);if(!ok){toast('후기 내용을 적어 주세요');return}toast('후기를 남겼어요 ✍️');RC={st:5,tg:[],pi:-1};onChange();return}
@@ -4074,10 +4076,12 @@ var mo='';for(var m=1;m<=12;m++)mo+='<span class="'+(p.mo.indexOf(m)>=0?'p':'')+
 $('dBody').innerHTML='<div><div class="meta"><span>'+p.r+' '+p.d+'</span><span class="pill '+(t==2?'':t==1?'mid':'soft')+'">'+tlabel(p,t)+'</span></div><h3>'+p.n+'</h3></div>'+
 '<dl><dt>절정</dt><dd>'+p.st+'</dd><dt>시간대</dt><dd>'+(p.chk?'<span style="color:var(--muted)">정보 확인 중</span>':p.t)+'</dd>'+meRow(p)+sunRows(p)+'<dt>가는 법</dt><dd>'+(p.m&&p.m.indexOf('확인')<0?p.m:'<span style="color:var(--muted)">정보 확인 중</span>')+'</dd></dl>'+
 '<div><h4>언제 예쁠까 · '+(p.hot?'절정 달':'제철 달')+'</h4><div class="mgrid">'+mo+'</div></div>'+
-'<div class="shoot"><h4 style="margin:0">촬영 가이드 · 아이폰 기준</h4><div class="gd"><div><small>서는 곳</small><b>'+g.p+'</b></div><div><small>카메라 방향</small><b>'+g.d+'</b></div><div><small>카메라 높이</small><b>'+g.e+'</b></div><div><small>추천 시간</small><b>'+(p.chk?'확인 중':p.t)+'</b></div><div class="zb"><strong>'+lz+'</strong><span><small>추천 배율</small><b>'+lm+'</b></span></div></div><div class="stip"><i>💡</i><div><b>촬영 꿀팁</b><span>'+g.k+'</span></div></div><p class="gnote">현장 상황과 안전 규정에 따라 달라질 수 있어요. 위의 “구도 가이드”를 켜면 수평선과 주인공 위치를 사진 위에서 볼 수 있어요.</p></div>';
+'<div class="shoot"><h4 style="margin:0">촬영 가이드 · 아이폰 기준</h4><div class="gd"><div><small>서는 곳</small><b>'+g.p+'</b></div><div><small>카메라 방향</small><b>'+g.d+'</b></div><div><small>카메라 높이</small><b>'+g.e+'</b></div><div><small>추천 시간</small><b>'+(p.chk?'확인 중':p.t)+'</b></div><div class="zb"><strong>'+lz+'</strong><span><small>추천 배율</small><b>'+lm+'</b></span></div></div><p class="gnote">현장 상황과 안전 규정에 따라 달라질 수 있어요. 위의 “구도 가이드”를 켜면 수평선과 주인공 위치를 사진 위에서 볼 수 있어요.</p></div>'+
+'<div class="stip tipc"><i>💡</i><div><b>촬영 꿀팁</b><span>'+g.k+'</span></div></div>';
 $('dHeart').setAttribute('aria-pressed',has(ST.saved,i));extraDetail(i);
 var vis=has(ST.visited,i);$('dStamp').textContent=vis?'다녀온 곳 ✓':'다녀왔어요';$('dStamp').classList.toggle('done',vis);
-$('dGo').href='https://map.naver.com/p/search/'+encodeURIComponent(p.n);
+var NQ={'양평 두물머리':'두물머리','수원 행궁동(행리단길)':'수원 행궁동','양평 세미원':'세미원','가평 아침고요수목원':'아침고요수목원','화담숲':'화담숲','파주 마장호수 출렁다리':'마장호수 출렁다리','포천 산정호수':'산정호수','가평 남이섬 눈길':'남이섬','양주 나리공원':'양주 나리공원','시흥 갯골생태공원':'갯골생태공원','화성 제부도 모세길':'제부도','여주 강천섬 은행나무길':'강천섬','이천 백사 산수유마을':'이천 백사 산수유마을','구리 한강시민공원':'구리한강시민공원','포천 한탄강 하늘다리':'한탄강 하늘다리','용인 에버랜드 튤립정원':'에버랜드','파주 임진각 바람의언덕':'임진각','포천 허브아일랜드 빛축제':'포천 허브아일랜드','안성 팜랜드 호밀밭':'안성팜랜드','광명동굴':'광명동굴','포천 아트밸리':'포천아트밸리'};
+$('dGo').href='https://map.naver.com/p/search/'+encodeURIComponent(NQ[p.n]||p.n);
 $('sfxT').textContent=p.d;
 $('phone').classList.add('dopen');$('dsc').scrollTop=0;$('dt').classList.add('on');$('dt').setAttribute('aria-hidden','false');$('dBack').focus({preventScroll:true})}
 function closeDetail(){render();$('phone').classList.remove('dopen');$('dt').classList.remove('on');$('dt').setAttribute('aria-hidden','true');$('dArt').innerHTML='';dtOpen=-1;
@@ -4085,9 +4089,13 @@ if(view=='stamp')renderStamps();if(view=='saved')renderSaved()}
 $('dBack').onclick=closeDetail;
 $('dGrid').onclick=function(){var on=!$('hero').classList.contains('g');$('hero').classList.toggle('g',on);this.setAttribute('aria-pressed',on)};
 $('dHeart').onclick=function(){if(dtOpen<0)return;toggle(ST.saved,dtOpen);ST.demo=ST.demo;persist();var on=has(ST.saved,dtOpen);this.setAttribute('aria-pressed',on);toast(on?'저장했어요':'저장을 취소했어요')};
-$('dStamp').onclick=function(){if(dtOpen<0)return;var i=dtOpen,was=has(ST.visited,i);toggle(ST.visited,i);persist();
+$('dStamp').onclick=function(){if(dtOpen<0)return;var i=dtOpen,was=has(ST.visited,i),btn=this;
+function doIt(){if(dtOpen!=i)return;toggle(ST.visited,i);persist();
 if(!was){var s=$('sfx');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
-this.textContent=was?'다녀왔어요':'다녀온 곳 ✓';this.classList.toggle('done',!was);toast(was?'다녀온 기록을 지웠어요':P[i].d+' 도장을 찍었어요')};
+btn.textContent=was?'다녀왔어요':'다녀온 곳 ✓';btn.classList.toggle('done',!was);toast(was?'다녀온 기록을 지웠어요':P[i].d+' 도장을 찍었어요')}
+if(was||(typeof PM!='undefined'&&PM)){doIt();return}
+var pl=P[i];btn.textContent='위치 확인 중…';
+getFresh(function(){var km=kmBetween(ME,pl.ll);if(km<=.5)doIt();else{btn.textContent='다녀왔어요';toast('아직 '+fmtKm(km)+' 떨어져 있어요 · 명소 500m 안에서 도장을 찍을 수 있어요')}},function(m){btn.textContent='다녀왔어요';toast(m)})};
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&dtOpen>=0)closeDetail()});
 
 /* 바텀시트: 숨김 · 한 줄 · 전체 보기 3단계 */
@@ -4208,7 +4216,7 @@ var AVS=[['🌱',0],['🐥',0],['🌼',1],['🌸',1],['📸',2],['🐻',2],['�
 var LVB=['지도·저장·후기·미션 기본 기능','프로필 이모지 2종 해금 · 후기 옆에 등급 아이콘 표시','프로필 이모지 3종 해금 · 파란 프로필 테두리','프로필 이모지 3종 해금 · 골드 프로필 테두리','👑 이모지 해금 · 무지개 프로필 테두리'];
 function myAv(){var k=level(),a=ST.av;if(a){for(var i=0;i<AVS.length;i++)if(AVS[i][0]==a&&AVS[i][1]<=k)return a}return LV[k][1]}
 function renderMe(){var el=$('meScr');if(!el)return;var k=level(),l=LV[k],nx=LV[k+1],p=pts(),pct=nx?Math.round((p-l[0])/(nx[0]-l[0])*100):100,u=FB.user,nick=ST.nick||(u&&u.displayName)||'';
-var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v65)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
+var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v68)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
 h+='<form class="nkf" id="nickF"><label for="nkIn">닉네임</label><div><input id="nkIn" maxlength="10" value="'+esc(nick)+'" placeholder="예: 찰나러" autocomplete="off"><button type="submit">저장</button></div></form>';
 h+='<div class="grp">프로필 이모지<small>등급이 오르면 더 열려요!</small></div><div class="avp">'+AVS.map(function(a){var lk=a[1]>k,on=myAv()==a[0];return '<button type="button" class="avb'+(on?' on':'')+(lk?' lk':'')+'" data-e="'+a[0]+'" data-l="'+a[1]+'" aria-pressed="'+on+'" aria-label="'+a[0]+(lk?' (Lv.'+(a[1]+1)+'에 해금)':'')+'">'+a[0]+(lk?'<i>🔒</i>':'')+'</button>'}).join('')+'</div>';
 h+=authBar();
