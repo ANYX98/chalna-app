@@ -238,6 +238,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #dArt>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dt .hero .grid3{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent 33%,rgba(255,255,255,.7) 33%,rgba(255,255,255,.7) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.7) 66%,rgba(255,255,255,.7) calc(66% + 1px),transparent calc(66% + 1px)),linear-gradient(0deg,transparent 33%,rgba(255,255,255,.7) 33%,rgba(255,255,255,.7) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.7) 66%,rgba(255,255,255,.7) calc(66% + 1px),transparent calc(66% + 1px))}
 .dt .hero.g .grid3{opacity:1}
+#dPh{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--line)}
+#dPh::-webkit-scrollbar{display:none}
+#dPh img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.dt .hero.ill #dPh,.dt .hero.ill .dots{display:none}
+.dt .dots{position:absolute;left:0;right:0;bottom:36px;z-index:3;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dt .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.35);transition:all .2s}
+.dt .dots i.on{background:#fff;width:16px;border-radius:3px}
+.dt .gbtn.pbtn{right:auto;left:14px}
+.dt .gbtn.pbtn[hidden]{display:none}
+
 .dt .round{position:absolute;top:max(12px,calc(var(--sat) - 4px));width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px var(--shade);z-index:3}
 .dt .round svg{position:static;width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dt .back{left:14px}
@@ -583,8 +593,10 @@ html[data-ui="ios"] .tabs{background:color-mix(in srgb,var(--paper) 66%,transpar
     <button class="round back" id="dBack" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="round heart" id="dHeart" aria-label="저장" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button>
     <div id="dArt"></div>
+    <div id="dPh"></div><div class="dots" id="dDots"></div>
     <div class="grid3" id="grid3"></div>
     <button class="gbtn" id="dGrid" aria-pressed="false">구도 가이드</button>
+    <button class="gbtn pbtn" id="dMode" hidden>일러스트로 보기</button>
    </div>
    <div class="body" id="dBody"></div></div>
    <div class="bar"><a class="btn" id="dGo" target="_blank" rel="noopener">네이버 지도 길찾기 ↗</a><button class="btn pri" id="dStamp">다녀왔어요</button></div>
@@ -3654,7 +3666,10 @@ function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 
 /* 일러스트 */
 var TH={};
-function thumb(i){if(!TH[i]){var sv;try{sv=ILL2(P[i],false)}catch(e){sv='<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#ddd"/></svg>'}
+function thumb(i){return 'images/t/'+('0'+(i+1)).slice(-2)+'.jpg'}
+function thumbFb(m,i){m.onerror=null;m.src=thumbI(i)}
+window.thumbFb=thumbFb;
+function thumbI(i){if(!TH[i]){var sv;try{sv=ILL2(P[i],false)}catch(e){sv='<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#ddd"/></svg>'}
 sv=sv.replace(/<svg (?![^>]*xmlns)/,'<svg xmlns="http://www.w3.org/2000/svg" ');TH[i]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)}return TH[i]}
 
 /* 지도 좌표 */
@@ -3721,7 +3736,7 @@ lab+='<g transform="translate('+pick.l.toFixed(1)+' '+pick.t.toFixed(1)+')"><rec
 hits.push(q.cluster?{x:pick.l+w/2,y:pick.t+h/2,r:0,rect:pick,c:q.cluster}:{x:pick.l+w/2,y:pick.t+h/2,r:0,rect:pick,p:it.p})});
 window.__hits=hits;
 pinsG.innerHTML=(zoomed?'':cityLabels(s))+routeLines(s)+(vb.w<=140?'':islandLabels(s))+out+'<g transform="translate('+b.x.toFixed(2)+' '+b.y.toFixed(2)+') scale('+s.toFixed(4)+')">'+lab+'</g>'+meMark(b,s);syncTiles(b,s)}
-var defd={};function ensureDef(i){if(!defd[i]){defd[i]=1;$('pdefs').insertAdjacentHTML('beforeend','<image id="pt'+i+'" href="'+thumb(i)+'" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#pclip)"/>')}}
+var defd={};function ensureDef(i){if(!defd[i]){defd[i]=1;$('pdefs').insertAdjacentHTML('beforeend','<image id="pt'+i+'" href="'+thumbI(i)+'" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#pclip)"/>')}}
 var raf=0;function rr(){if(!raf)raf=requestAnimationFrame(function(){raf=0;render()})}
 var flyTok=0;function stopFly(){flyTok++}
 function fly(t,ms){var tok=++flyTok;dims();var f={cx:vb.cx,cy:vb.cy,w:vb.w},t0=performance.now();ms=ms||520;if(matchMedia('(prefers-reduced-motion:reduce)').matches)ms=1;
@@ -3759,7 +3774,7 @@ else{sel=h.p.i;[].forEach.call($('car').children,function(c){c.classList.toggle(
 /* 캐러셀 */
 function inReg(p){return reg=='경기 전체'||p.a==reg}
 function carList(){return P.filter(function(p){return tier(p,curM)>=1&&inReg(p)}).sort(function(a,b){return tier(b,curM)-tier(a,curM)||(a.y?1:0)-(b.y?1:0)||a.i-b.i})}
-function cardHTML(p){var t=tier(p,curM);return '<button class="pc'+(p.i==sel?' sel':'')+'" data-i="'+p.i+'"><div class="im"><img src="'+thumb(p.i)+'" alt="" loading="lazy" decoding="async"><span class="bd'+(t==2?'':' soft')+'">'+tlabel(p,t)+'</span></div><div class="tx"><b>'+p.n+'</b><small>'+p.r+' '+p.d+'</small></div></button>'}
+function cardHTML(p){var t=tier(p,curM);return '<button class="pc'+(p.i==sel?' sel':'')+'" data-i="'+p.i+'"><div class="im"><img src="'+thumb(p.i)+'" alt="" loading="lazy" decoding="async" onerror="thumbFb(this,'+p.i+')"><span class="bd'+(t==2?'':' soft')+'">'+tlabel(p,t)+'</span></div><div class="tx"><b>'+p.n+'</b><small>'+p.r+' '+p.d+'</small></div></button>'}
 function renderCar(){var L=carList(),pk=L.filter(function(p){return tier(p,curM)==2}).length;
 $('carT').textContent=(reg=='경기 전체'?'':'경기 '+reg+' ')+(pk?'지금 절정 '+pk+'곳':curM+'월에 가기 좋은 곳');$('carS').textContent=L.length?'제철 포함 '+L.length+'곳':'';
 $('car').innerHTML=L.length?L.map(cardHTML).join(''):'<div class="empty" style="width:100%">이 지역은 '+curM+'월에 소개할 곳이 아직 없어요. 다른 달을 골라 보세요.</div>'}
@@ -3787,7 +3802,7 @@ h+='<i style="left:'+(r*100).toFixed(1)+'%;--du:'+(9+r2*9).toFixed(1)+'s;--dl:-'
 $('fx').innerHTML=h;$('fx2').innerHTML=h}
 
 /* 목록 */
-function rowHTML(p){var t=tier(p,curM);return '<button class="row" data-i="'+p.i+'"><img src="'+thumb(p.i)+'" alt="" loading="lazy" decoding="async"><span class="tx"><small>'+p.r+' '+p.d+(ME?' · <span class="dist">'+fmtKm(kmBetween(ME,p.ll))+'</span>':'')+'</small><b>'+p.n+'</b><p>'+(p.pt||'')+'</p></span><span class="pill '+(t==2?'':t==1?'mid':'soft')+'">'+tlabel(p,t)+'</span></button>'}
+function rowHTML(p){var t=tier(p,curM);return '<button class="row" data-i="'+p.i+'"><img src="'+thumb(p.i)+'" alt="" loading="lazy" decoding="async" onerror="thumbFb(this,'+p.i+')"><span class="tx"><small>'+p.r+' '+p.d+(ME?' · <span class="dist">'+fmtKm(kmBetween(ME,p.ll))+'</span>':'')+'</small><b>'+p.n+'</b><p>'+(p.pt||'')+'</p></span><span class="pill '+(t==2?'':t==1?'mid':'soft')+'">'+tlabel(p,t)+'</span></button>'}
 /* 필터 */
 var FL={hot:false,vis:false,ms:false,sv:false,th:[],tm:'',mv:'',dist:0,rg:''};
 var THEMES=[['꽃길','꽃|벚|유채|수국|핑크뮬리|튤립|철쭉|연꽃|코스모스|정원'],['단풍·억새','단풍|은행|낙엽|억새|메타세쿼이아'],['설경','설경|눈|상고대|눈꽃'],['바다·일출','바다|해변|일출|해안|섬|등대|호수|해맞이|항'],['골목·야경','야경|골목|조명|마을|시장|카페|한옥|벽화|거리|철길|계단'],['숲·산','숲|산|수목원|계곡|오름|능선|둘레길|휴양림']];
@@ -4069,7 +4084,7 @@ $('chips').addEventListener('click',function(e){var b=e.target.closest('button')
 var dtOpen=-1;
 function openDetail(i){var p=P[i],t=tier(p,curM);dtOpen=i;
 var svgS;try{svgS=ILL2(p,true)}catch(e){svgS=''}
-$('dArt').innerHTML=svgS;var g=G[i],lz=g.z,lm=lz.indexOf('0.5')==0?'13mm 초광각':lz.indexOf('2x')==0?'48mm':lz.indexOf('5x')==0?'120mm 망원':'24mm 메인';
+$('dArt').innerHTML=svgS;setPhotos(i);var g=G[i],lz=g.z,lm=lz.indexOf('0.5')==0?'13mm 초광각':lz.indexOf('2x')==0?'48mm':lz.indexOf('5x')==0?'120mm 망원':'24mm 메인';
 $('grid3').innerHTML=(g.h!=null?'<i class="hzl" style="top:'+g.h+'%"><span>수평선</span></i>':'')+'<i class="fcs" style="left:'+g.f[0]+'%;top:'+g.f[1]+'%"><span>주인공</span></i><span class="lens">iPhone '+lz+' · '+lm+'</span>';
 $('hero').classList.remove('g');$('dGrid').setAttribute('aria-pressed','false');
 var mo='';for(var m=1;m<=12;m++)mo+='<span class="'+(p.mo.indexOf(m)>=0?'p':'')+(m==curM?' cur':'')+'" title="'+m+'월">'+m+'</span>';
@@ -4084,8 +4099,14 @@ var NQ={'양평 두물머리':'두물머리','수원 행궁동(행리단길)':'�
 $('dGo').href='https://map.naver.com/p/search/'+encodeURIComponent(NQ[p.n]||p.n);
 $('sfxT').textContent=p.d;
 $('phone').classList.add('dopen');$('dsc').scrollTop=0;$('dt').classList.add('on');$('dt').setAttribute('aria-hidden','false');$('dBack').focus({preventScroll:true})}
-function closeDetail(){render();$('phone').classList.remove('dopen');$('dt').classList.remove('on');$('dt').setAttribute('aria-hidden','true');$('dArt').innerHTML='';dtOpen=-1;
+function closeDetail(){render();$('phone').classList.remove('dopen');$('dt').classList.remove('on');$('dt').setAttribute('aria-hidden','true');$('dArt').innerHTML='';$('dPh').innerHTML='';dtOpen=-1;
 if(view=='stamp')renderStamps();if(view=='saved')renderSaved()}
+var PH=[["01_dumulmeori",2],["02_haenggung",5],["03_semiwon",3],["04_achimgoyo",2],["05_hwadamsup",3],["06_majang",2],["07_sanjeong",2],["08_nami",2],["09_nari",3],["10_gaetgol",4],["11_jebudo",4],["12_gangcheon",2],["13_baeksa",2],["14_guri",3],["15_hantan",2],["16_everland",1],["17_imjingak",3],["18_herb",3],["19_farmland",2],["20_gwangmyeong",4],["21_artvalley",2]];
+function setPhotos(i){var e=PH[i],box=$('dPh'),hero=$('hero'),dots=$('dDots'),mb=$('dMode');box.innerHTML='';dots.innerHTML='';box.scrollLeft=0;hero.classList.add('ill');mb.hidden=true;mb.textContent='일러스트로 보기';if(!e)return;
+var ok=0,tot=e[1],im=[];for(var k=1;k<=tot;k++){(function(k){var m=new Image();m.alt='';m.decoding='async';m.onload=function(){if(dtOpen!=i)return;ok++;if(ok==1){hero.classList.remove('ill');mb.hidden=false}};m.onerror=function(){m.remove();var d=dots.children[k-1];if(d)d.style.display='none'};m.src='images/'+e[0]+'_'+k+'.jpg';box.appendChild(m);dots.appendChild(document.createElement('i'))})(k)}
+if(tot>1)dots.children[0].className='on';else dots.style.display='none';
+box.onscroll=function(){var n=Math.round(box.scrollLeft/Math.max(1,box.clientWidth));[].forEach.call(dots.children,function(d,x){d.className=x==n?'on':''})}}
+$('dMode').onclick=function(){var il=!$('hero').classList.contains('ill');$('hero').classList.toggle('ill',il);this.textContent=il?'사진으로 보기':'일러스트로 보기'};
 $('dBack').onclick=closeDetail;
 $('dGrid').onclick=function(){var on=!$('hero').classList.contains('g');$('hero').classList.toggle('g',on);this.setAttribute('aria-pressed',on)};
 $('dHeart').onclick=function(){if(dtOpen<0)return;toggle(ST.saved,dtOpen);ST.demo=ST.demo;persist();var on=has(ST.saved,dtOpen);this.setAttribute('aria-pressed',on);toast(on?'저장했어요':'저장을 취소했어요')};
@@ -4216,7 +4237,7 @@ var AVS=[['🌱',0],['🐥',0],['🌼',1],['🌸',1],['📸',2],['🐻',2],['�
 var LVB=['지도·저장·후기·미션 기본 기능','프로필 이모지 2종 해금 · 후기 옆에 등급 아이콘 표시','프로필 이모지 3종 해금 · 파란 프로필 테두리','프로필 이모지 3종 해금 · 골드 프로필 테두리','👑 이모지 해금 · 무지개 프로필 테두리'];
 function myAv(){var k=level(),a=ST.av;if(a){for(var i=0;i<AVS.length;i++)if(AVS[i][0]==a&&AVS[i][1]<=k)return a}return LV[k][1]}
 function renderMe(){var el=$('meScr');if(!el)return;var k=level(),l=LV[k],nx=LV[k+1],p=pts(),pct=nx?Math.round((p-l[0])/(nx[0]-l[0])*100):100,u=FB.user,nick=ST.nick||(u&&u.displayName)||'';
-var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v69)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
+var h='<div class="pf"><div class="pfa lv'+k+'"><span>'+myAv()+'</span></div><div class="pfi"><div class="pfn"><b>'+esc(nick||'찰나러')+'</b><em>Lv.'+(k+1)+' '+l[2]+'</em></div><small>'+(u?'☁️ Google 로그인됨 · '+esc(u.email||'')+' (v70)':'로그인하면 기록이 기기를 넘어 이어져요')+'</small></div></div>';
 h+='<form class="nkf" id="nickF"><label for="nkIn">닉네임</label><div><input id="nkIn" maxlength="10" value="'+esc(nick)+'" placeholder="예: 찰나러" autocomplete="off"><button type="submit">저장</button></div></form>';
 h+='<div class="grp">프로필 이모지<small>등급이 오르면 더 열려요!</small></div><div class="avp">'+AVS.map(function(a){var lk=a[1]>k,on=myAv()==a[0];return '<button type="button" class="avb'+(on?' on':'')+(lk?' lk':'')+'" data-e="'+a[0]+'" data-l="'+a[1]+'" aria-pressed="'+on+'" aria-label="'+a[0]+(lk?' (Lv.'+(a[1]+1)+'에 해금)':'')+'">'+a[0]+(lk?'<i>🔒</i>':'')+'</button>'}).join('')+'</div>';
 h+=authBar();
